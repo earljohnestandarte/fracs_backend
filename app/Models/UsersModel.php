@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Models;
+
+use CodeIgniter\Model;
+
+class UsersModel extends Model
+{
+    protected $table = 'users';
+    protected $primaryKey = 'id';
+    protected $allowedFields = ['username', 'password'];
+    
+    public function getUsers()
+    {
+        return $this->select('users.id, users.email, roles.role')
+                    ->join('roles', 'roles.id = users.role_id')
+                    ->findAll();
+    }
+
+    public function getUserById($id)
+    {
+        return $this->where('id', $id)
+                    ->first();
+    }
+
+    public function login($email, $password)
+    {
+        $user = $this->where('email', $email)->first();
+
+        if (!$user) {
+            return null;
+        }
+
+        if (password_verify($password, $user['password'])) {
+            return $user;
+        } else {
+            return null;
+        }
+    }
+}

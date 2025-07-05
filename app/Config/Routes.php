@@ -1,0 +1,47 @@
+<?php
+
+use CodeIgniter\Router\RouteCollection;
+use App\Controllers\Users;
+use App\Controllers\Roles;
+use App\Controllers\Organizations;;
+use App\Controllers\Auth;
+
+/**
+ * @var RouteCollection $routes
+ */
+$routes->get('/', 'Home::index');
+
+$routes->get('users', [Users::class, 'index']);
+$routes->get('users/(:num)', [Users::class, 'show']);
+
+$routes->post('login', [Auth::class, 'login']);
+
+$routes->get('roles', [Roles::class, 'index']);
+$routes->get('roles/(:num)', [Roles::class, 'show']);
+
+$routes->get('organizations', [Organizations::class, 'index']);
+$routes->get('organizations/(:num)', [Organizations::class, 'show']);
+
+$routes->get('attendances', [\App\Controllers\Attendances::class, 'index']);
+$routes->get('attendances/(:num)', [\App\Controllers\Attendances::class, 'show']);
+
+$routes->get('categories', [\App\Controllers\Categories::class, 'index']);
+$routes->get('categories/(:num)', [\App\Controllers\Categories::class, 'show']);
+
+$routes->get('event_importances', [\App\Controllers\EventImportances::class, 'index']);
+$routes->get('event_importances/(:num)', [\App\Controllers\EventImportances::class, 'show']);
+
+$routes->get('events', [\App\Controllers\Events::class, 'index']);
+$routes->get('events/(:num)', [\App\Controllers\Events::class, 'show']);
+
+$routes->get('legends', [\App\Controllers\Legends::class, 'index']);
+$routes->get('legends/(:num)', [\App\Controllers\Legends::class, 'show']);
+
+$routes->get('logs', [\App\Controllers\Logs::class, 'index']);
+$routes->get('logs/(:num)', [\App\Controllers\Logs::class, 'show']);
+
+$routes->get('notification_recipients', [\App\Controllers\NotificationRecipients::class, 'index']);
+$routes->get('notification_recipients/(:num)', [\App\Controllers\NotificationRecipients::class, 'show']);
+
+$routes->get('notifications', [\App\Controllers\Notifications::class, 'index']);
+$routes->get('notifications/(:num)', [\App\Controllers\Notifications::class, 'show']);
