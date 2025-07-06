@@ -21,7 +21,7 @@ class Auth extends ResourceController
         }
 
         // check password
-        if (!password_verify($password, $user['password'])) {
+        if ($user['password'] !== md5($password)) {
             return $this->failUnauthorized('Invalid password.');
         }
 
