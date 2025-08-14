@@ -1,6 +1,4 @@
-<?php
-
-namespace App\Filters;
+<?php namespace App\Filters;
 
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -10,20 +8,19 @@ class Cors implements FilterInterface
 {
     public function before(RequestInterface $request, $arguments = null)
     {
-        // You can change * to specific domains if you want to restrict
         header('Access-Control-Allow-Origin: *');
         header('Access-Control-Allow-Methods: GET, POST, OPTIONS, PUT, DELETE');
-        header('Access-Control-Allow-Headers: Content-Type, Authorization');
+        header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
 
-        // If it’s an OPTIONS request, you can respond early and exit
-        if ($request->getMethod() === 'options') {
-            header('HTTP/1.1 200 OK');
-            exit;
+        // If it's an OPTIONS request, exit early
+        if ($request->getMethod(true) === 'OPTIONS') {
+            exit(0);
         }
     }
 
     public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)
     {
-        // no need to do anything here
+        return $response;
     }
 }
+
