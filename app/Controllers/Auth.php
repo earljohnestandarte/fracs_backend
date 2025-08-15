@@ -13,6 +13,10 @@ class Auth extends ResourceController
         $email = $this->request->getVar('email');
         $password = $this->request->getVar('password');
 
+        if (!$email || !$password) {
+            return $this->failValidationErrors('Email and password are required.');
+        }
+
         $userModel = new UsersModel();
         $user = $userModel->where('email', $email)->first();
 
@@ -35,6 +39,11 @@ class Auth extends ResourceController
 
         $token = $jwt->generateToken($payload);
 
-        return $this->respond(['token' => $token]);
+        return $this->respond([
+            'status'  => 'success',
+            'message' => 'Login successful',
+            'data'    => $user,  // full query results
+            'token'   => $token
+        ]);
     }
 }
