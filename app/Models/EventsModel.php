@@ -9,16 +9,81 @@ class EventsModel extends Model
 
     public function getEvents()
     {
-        return $this->findAll();
+        return $this->select('
+                events.id,
+                events.title,
+                events.description,
+                events.location,
+                events.start_date,
+                events.end_date,
+                events.start_time,
+                events.end_time,
+                categories.category_name AS category,
+                users.email AS created_by,
+                organizations.organization_name AS organization,
+                event_importances.name AS importance
+            ')
+            ->join('categories', 'categories.id = events.category_id', 'left')
+            ->join('users', 'users.id = events.created_by', 'left')
+            ->join('organizations', 'organizations.id = events.organization_id', 'left')
+            ->join('event_importances', 'event_importances.id = events.importance_id', 'left')
+            ->orderBy('events.start_date', 'ASC')
+            ->findAll();
     }
+
 
     public function getEventById($id)
     {
-        return $this->where('id', $id)->first();
+        return $this->select('
+                events.id,
+                events.title,
+                events.description,
+                events.location,
+                events.start_date,
+                events.end_date,
+                events.start_time,
+                events.end_time,
+                categories.category_name AS category,
+                users.email AS created_by,
+                organizations.organization_name AS organization,
+                event_importances.name AS importance
+            ')
+            ->join('categories', 'categories.id = events.category_id', 'left')
+            ->join('users', 'users.id = events.created_by', 'left')
+            ->join('organizations', 'organizations.id = events.organization_id', 'left')
+            ->join('event_importances', 'event_importances.id = events.importance_id', 'left')
+            ->where('events.id', $id)
+            ->orderBy('events.start_date', 'ASC')
+            ->findAll();
     }
 
     public function getEventsByCategory($categoryId)
     {
         return $this->where('category_id', $categoryId)->findAll();
+    }
+
+    public function getEventsByOrganization($organizationId)
+    {
+        return $this->select('
+                events.id,
+                events.title,   
+                events.description,
+                events.location,
+                events.start_date,
+                events.end_date,
+                events.start_time,
+                events.end_time,
+                categories.category_name AS category,
+                users.email AS created_by,
+                organizations.organization_name AS organization,
+                event_importances.name AS importance
+            ')
+            ->join('categories', 'categories.id = events.category_id', 'left')
+            ->join('users', 'users.id = events.created_by', 'left')
+            ->join('organizations', 'organizations.id = events.organization_id', 'left')
+            ->join('event_importances', 'event_importances.id = events.importance_id', 'left')
+            ->where('events.organization_id', $organizationId)
+            ->orderBy('events.start_date', 'ASC')
+            ->findAll();
     }
 }

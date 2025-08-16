@@ -33,6 +33,7 @@ $routes->get('event_importances/(:num)', [\App\Controllers\EventImportances::cla
 
 $routes->get('events', [\App\Controllers\Events::class, 'index']);
 $routes->get('events/(:num)', [\App\Controllers\Events::class, 'show']);
+$routes->get('events/organization/(:num)', [\App\Controllers\Events::class, 'getEventsByOrganization']);
 
 $routes->get('legends', [\App\Controllers\Legends::class, 'index']);
 $routes->get('legends/(:num)', [\App\Controllers\Legends::class, 'show']);

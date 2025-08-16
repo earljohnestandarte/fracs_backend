@@ -16,7 +16,7 @@ class Events extends BaseController
     public function index()
     {
         $data['events'] = $this->eventsModel->getEvents();
-        return view('events/index', $data);
+        return $this->response->setJSON($data['events']);
     }
 
     public function show($id)
@@ -25,6 +25,15 @@ class Events extends BaseController
         if (!$data['event']) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Event with ID $id not found");
         }
-        return view('events/show', $data);
+        return $this->response->setJSON($data['event']);
+    }
+
+    public function getEventsByOrganization($organizationId)
+    {
+        $data['events'] = $this->eventsModel->getEventsByOrganization($organizationId);
+        if (empty($data['events'])) {
+            return $this->response->setStatusCode(404)->setJSON(['error' => "No events found for organization ID $organizationId"]);
+        }
+        return $this->response->setJSON($data['events']);
     }
 }

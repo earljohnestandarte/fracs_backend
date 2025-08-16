@@ -82,7 +82,7 @@ class Filters extends BaseFilters
 
     public array $globals = [
         'before' => [
-            'cors'
+            'cors',
         ],
         'after' => [
             'cors'
@@ -113,5 +113,14 @@ class Filters extends BaseFilters
      *
      * @var array<string, array<string, list<string>>>
      */
-    public array $filters = [];
+    public array $filters = [
+        'auth' => [
+            'before' => [
+                'api/*', // Protect all API routes
+                // except:
+                'api/auth/login',
+                'api/auth/register',
+            ]
+        ]
+    ];
 }
