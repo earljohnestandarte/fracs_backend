@@ -46,3 +46,7 @@ $routes->get('notification_recipients/(:num)', [\App\Controllers\NotificationRec
 
 $routes->get('notifications', [\App\Controllers\Notifications::class, 'index']);
 $routes->get('notifications/(:num)', [\App\Controllers\Notifications::class, 'show']);
+
+$routes->post('excuses/submit', [\App\Controllers\EventExcuses::class, 'submit']);
+$routes->get('excuses', [\App\Controllers\EventExcuses::class, 'index']);
+$routes->get('excuses/organization/(:num)', [\App\Controllers\EventExcuses::class, 'getExcusesByOrganization']);
