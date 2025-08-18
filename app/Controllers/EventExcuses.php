@@ -85,4 +85,15 @@ class EventExcuses extends BaseController
         return $this->response->setJSON($excuses);
     }
 
+    public function getExcuseByStudentId($studentId)
+    {
+        $excuse = $this->excusesModel->getExcuseByStudentId($studentId);    
+        if (empty($excuse)) {
+            return $this->response
+                ->setStatusCode(404)
+                ->setJSON(['error' => "No excuse found for student ID $studentId"]);
+        }
+        return $this->response->setJSON($excuse);
+    }
+
 }

@@ -3,9 +3,12 @@
 namespace App\Controllers;
 
 use App\Models\AttendancesModel;
+use CodeIgniter\API\ResponseTrait;
+
 class Attendances extends BaseController
 {
     protected $attendanceModel;
+    use ResponseTrait;
 
     public function __construct()
     {
@@ -26,4 +29,27 @@ class Attendances extends BaseController
         }
         return $this->response->setJSON($attendance);
     }
+
+    public function getByStudentAndOrganization()
+    {
+        $studentId = $this->request->getGet('studentId');
+        $organizationId = $this->request->getGet('organizationId');
+
+        if (!$studentId || !$organizationId) {
+            return $this->respond([
+                'status' => 400,
+                'error' => true,
+                'messages' => ['studentId and organizationId are required']
+            ], 400);
+        }
+
+        $events  = $this->attendanceModel->getAttendanceWithEvents($studentId, $organizationId);
+        $legends = $this->attendanceModel->getStatusLegends($organizationId);
+
+        return $this->respond([
+            'events'  => $events,
+            'legends' => $legends
+        ]);
+    }
+
 }

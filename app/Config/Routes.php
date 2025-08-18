@@ -24,6 +24,7 @@ $routes->get('organizations/(:num)', [Organizations::class, 'show']);
 
 $routes->get('attendances', [\App\Controllers\Attendances::class, 'index']);
 $routes->get('attendances/(:num)', [\App\Controllers\Attendances::class, 'show']);
+$routes->get('attendances/organization', [\App\Controllers\Attendances::class, 'getByStudentAndOrganization']);
 
 $routes->get('categories', [\App\Controllers\Categories::class, 'index']);
 $routes->get('categories/(:num)', [\App\Controllers\Categories::class, 'show']);
@@ -50,3 +51,4 @@ $routes->get('notifications/(:num)', [\App\Controllers\Notifications::class, 'sh
 $routes->post('excuses/submit', [\App\Controllers\EventExcuses::class, 'submit']);
 $routes->get('excuses', [\App\Controllers\EventExcuses::class, 'index']);
 $routes->get('excuses/organization/(:num)', [\App\Controllers\EventExcuses::class, 'getExcusesByOrganization']);
+$routes->get('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'getExcuseByStudentId']);
