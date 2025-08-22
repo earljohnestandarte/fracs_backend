@@ -18,7 +18,7 @@ class AttendancesModel extends Model
         return $this->where('id', $id)->first();
     }
 
-    public function getAttendanceWithEvents($studentId, $organizationId)
+    public function getAttendanceWithEvents($studentId, $organizationId) // to be modified
     {
         return $this->db->table('events e')
             ->select('

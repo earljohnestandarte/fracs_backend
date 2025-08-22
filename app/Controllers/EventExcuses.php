@@ -96,4 +96,14 @@ class EventExcuses extends BaseController
         return $this->response->setJSON($excuse);
     }
 
+    public function approveExcuse($excuseId)
+    {
+        $result = $this->excusesModel->approveExcuse($excuseId);
+        if ($result) {
+            return $this->response->setJSON(['status' => 'success', 'message' => 'Excuse approved successfully']);
+        } else {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'Failed to approve excuse']);
+        }
+    }
+
 }

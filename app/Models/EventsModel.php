@@ -76,14 +76,24 @@ class EventsModel extends Model
                 categories.category_name AS category,
                 users.email AS created_by,
                 organizations.organization_name AS organization,
-                event_importances.name AS importance
+                event_importances.name AS importance,
+                GROUP_CONCAT(CONCAT(audience.target, " (", audience.type, ")") SEPARATOR ", ") AS audiences
             ')
             ->join('categories', 'categories.id = events.category_id', 'left')
             ->join('users', 'users.id = events.created_by', 'left')
             ->join('organizations', 'organizations.id = events.organization_id', 'left')
             ->join('event_importances', 'event_importances.id = events.importance_id', 'left')
+            ->join('event_audience', 'event_audience.event_id = events.id', 'left')
+            ->join('audience', 'audience.id = event_audience.audience_id', 'left')
             ->where('events.organization_id', $organizationId)
+            ->groupBy('events.id')  // prevents duplicates
             ->orderBy('events.start_date', 'ASC')
             ->findAll();
+    }
+
+    public function createEvent($data)
+    {
+        $this->insert($data);
+        return $this->insertID();
     }
 }

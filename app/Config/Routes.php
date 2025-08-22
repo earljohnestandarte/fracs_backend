@@ -35,6 +35,9 @@ $routes->get('event_importances/(:num)', [\App\Controllers\EventImportances::cla
 $routes->get('events', [\App\Controllers\Events::class, 'index']);
 $routes->get('events/(:num)', [\App\Controllers\Events::class, 'show']);
 $routes->get('events/organization/(:num)', [\App\Controllers\Events::class, 'getEventsByOrganization']);
+$routes->post('events/organization/(:num)/faculty/(:num)', [\App\Controllers\Events::class, 'createEvent']); // for faculty
+$routes->post('events/organization/(:num)/student/(:num)', [\App\Controllers\Events::class, 'createEvent']); // for student_officer
+$routes->post('events/organization/(:num)/admin/(:num)', [\App\Controllers\Events::class, 'createEvent']); // for admin
 
 $routes->get('legends', [\App\Controllers\Legends::class, 'index']);
 $routes->get('legends/(:num)', [\App\Controllers\Legends::class, 'show']);
@@ -52,3 +55,9 @@ $routes->post('excuses/submit', [\App\Controllers\EventExcuses::class, 'submit']
 $routes->get('excuses', [\App\Controllers\EventExcuses::class, 'index']);
 $routes->get('excuses/organization/(:num)', [\App\Controllers\EventExcuses::class, 'getExcusesByOrganization']);
 $routes->get('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'getExcuseByStudentId']);
+
+$routes->get('organization/audiences', [\App\Controllers\Audiences::class, 'index']);
+$routes->get('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'show']);
+$routes->post('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'create']);
+$routes->put('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'update']);
+$routes->delete('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'delete']);
