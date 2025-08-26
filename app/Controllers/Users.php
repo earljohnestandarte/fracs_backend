@@ -1,11 +1,15 @@
 <?php
 
 namespace App\Controllers;
+
 use App\Models\UsersModel;
+use CodeIgniter\API\ResponseTrait;
 
 class Users extends BaseController
 {
     protected $userModel;
+
+    use ResponseTrait;
 
     public function __construct()
     {
@@ -25,5 +29,20 @@ class Users extends BaseController
             throw new \CodeIgniter\Exceptions\PageNotFoundException("User with ID $id not found.");
         }
         return $this->response->setJSON($user);
+    }
+
+    public function getUsersByOrganization($organizationId)
+    {
+        $users = $this->userModel->getUsersByOrganization($organizationId);
+
+        if(empty($users)) {
+            return $this->failNotFound("No users found for Organization ID $organizationId");
+        }
+
+        return $this->respond([
+            'status'  => 'success',
+            'message' => 'Users retrieved successfully',
+            'data'    => $users,
+        ]);
     }
 }   

@@ -37,4 +37,21 @@ class UsersModel extends Model
             return null;
         }
     }
+
+    public function getUsersByOrganization($organizationId)
+    {
+        return $this->select('
+            users.id,
+            users.email,
+            users.year_level,
+            users.program,
+            users.role_id,
+            roles.role,
+            organizations.organization_name
+        ')
+        ->join('roles','roles.id = users.role_id', 'left')
+        ->join('organizations', 'organizations.id = organization_id','left')
+        ->where('organization_id', $organizationId)
+        ->findAll();
+    }
 }

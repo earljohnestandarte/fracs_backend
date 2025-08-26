@@ -13,6 +13,7 @@ $routes->get('/', 'Home::index');
 
 $routes->get('users', [Users::class, 'index']);
 $routes->get('users/(:num)', [Users::class, 'show']);
+$routes->get('users/organization/(:num)', [Users::class, 'getUsersByOrganization']);
 
 $routes->post('login', [Auth::class, 'login']);
 
