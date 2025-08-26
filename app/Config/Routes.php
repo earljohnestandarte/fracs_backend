@@ -28,6 +28,7 @@ $routes->get('attendances/organization', [\App\Controllers\Attendances::class, '
 
 $routes->get('categories', [\App\Controllers\Categories::class, 'index']);
 $routes->get('categories/(:num)', [\App\Controllers\Categories::class, 'show']);
+$routes->get('categories/organization/(:num)', [\App\Controllers\Categories::class, 'getCategoriesByOrganization']);
 
 $routes->get('event_importances', [\App\Controllers\EventImportances::class, 'index']);
 $routes->get('event_importances/(:num)', [\App\Controllers\EventImportances::class, 'show']);
