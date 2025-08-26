@@ -3,10 +3,14 @@
 namespace App\Controllers;
 
 use App\Models\EventImportancesModel;
+use CodeIgniter\API\ResponseTrait;
+use CodeIgniter\HTTP\RequestTrait;
 
 class EventImportances extends BaseController
 {
     protected $eventImportancesModel;
+
+    use ResponseTrait;
 
     public function __construct()
     {
@@ -26,5 +30,20 @@ class EventImportances extends BaseController
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Event Importance with ID $id not found");
         }
         return $this->response->setJSON($data['event_importance']);
+    }
+
+    public function getEventImportancesByOrganization($organizationId)
+    {
+        $event_importances = $this->eventImportancesModel->getEventImportancesByOrganization($organizationId);
+
+        if(empty($event_importances)){
+            return $this->failNotFound("No importances found for Organization ID $organizationId");
+        }
+
+        return $this->respond([
+            'status'  => 'success',
+            'message' => 'Categories retrieved successfully',
+            'data'    => $event_importances
+        ]);
     }
 }

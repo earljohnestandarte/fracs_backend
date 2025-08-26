@@ -32,6 +32,7 @@ $routes->get('categories/organization/(:num)', [\App\Controllers\Categories::cla
 
 $routes->get('event_importances', [\App\Controllers\EventImportances::class, 'index']);
 $routes->get('event_importances/(:num)', [\App\Controllers\EventImportances::class, 'show']);
+$routes->get('event_importances/organization/(:num)', [App\Controllers\EventImportances::class, 'getEventImportancesByOrganization']);
 
 $routes->get('events', [\App\Controllers\Events::class, 'index']);
 $routes->get('events/(:num)', [\App\Controllers\Events::class, 'show']);

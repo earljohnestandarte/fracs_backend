@@ -17,4 +17,8 @@ class EventImportancesModel extends Model
     {
         return $this->where('id', $id)->first();
     }
+
+    public function getEventImportancesByOrganization($organizationId){
+        return $this->where('organization_id', $organizationId)->findAll();
+    }
 }
