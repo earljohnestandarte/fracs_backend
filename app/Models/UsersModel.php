@@ -8,7 +8,7 @@ class UsersModel extends Model
 {
     protected $table = 'users';
     protected $primaryKey = 'id';
-    protected $allowedFields = ['username', 'password'];
+    protected $allowedFields = ['username', 'password', 'role_id'];
     
     public function getUsers()
     {
@@ -54,4 +54,10 @@ class UsersModel extends Model
         ->where('organization_id', $organizationId)
         ->findAll();
     }
+
+    public function updateRole($userId, $roleId) 
+    {
+        return $this->update($userId, ['role_id' => $roleId]);
+    }
+
 }

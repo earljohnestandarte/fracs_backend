@@ -45,4 +45,28 @@ class Users extends BaseController
             'data'    => $users,
         ]);
     }
+    
+    public function updateRole($userId) 
+    {
+        $input = $this->request->getJSON(true); // cleaner than raw php://input
+        error_log("Payload received: " . print_r($input, true));
+        error_log("Updating userId: $userId");
+
+        if (!$userId || !isset($input['roleId'])) {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'User ID and roleId are required']);
+        }
+
+        $roleId = $input['roleId'];
+        error_log("Now the ROLEEEE Id: $roleId");
+        error_log("NOW THEEEEE userId: $userId");
+
+        if ($this->userModel->updateRole($userId, $roleId)) {
+            return $this->response->setJSON(['status' => 'success', 'message' => 'Role updated successfully']);
+        } else {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'No changes made or user not found']);
+        }
+    }
+
+
+
 }   
