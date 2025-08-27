@@ -55,16 +55,18 @@ class AttendancesModel extends Model
             ->select("
                 e.id AS event_id,
                 e.title AS event_title,
-                SUM(CASE WHEN l.value = 'Absent' THEN 1 ELSE 0 END) AS Absent,
-                SUM(CASE WHEN l.value = 'Present' THEN 1 ELSE 0 END) AS Present
+                SUM(CASE WHEN l.value = 'Present' THEN 1 ELSE 0 END) AS Present,
+                SUM(CASE WHEN l.value IS NULL OR l.value = 'Absent' THEN 1 ELSE 0 END) AS Absent
             ")
             ->join('attendances a', 'e.id = a.event_id', 'left')
             ->join('legends l', 'a.status_id = l.id', 'left')
+            ->join('users u', 'u.organization_id = e.organization_id', 'left') // ensure all users are included
             ->where('e.organization_id', $organizationId)
             ->groupBy('e.id, e.title')
             ->get()
             ->getResultArray();
     }
+
     
     public function getAttendancesByEvent($organizationId, $eventId)
     {
