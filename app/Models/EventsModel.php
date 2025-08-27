@@ -7,6 +7,12 @@ class EventsModel extends Model
 {
     protected $table = 'events';
 
+    protected $allowedFields = [
+        'title', 'description', 'location', 'start_date', 'end_date',
+        'start_time', 'end_time', 'category_id', 'created_by',
+        'organization_id', 'importance_id'
+    ];
+
     public function getEvents()
     {
         return $this->select('
@@ -91,9 +97,34 @@ class EventsModel extends Model
             ->findAll();
     }
 
-    public function createEvent($data)
+    public function createEventWithAudiences(array $eventData, array $audienceIds = []): ?int
     {
-        $this->insert($data);
-        return $this->insertID();
+        try {
+            $this->db->transStart(); 
+
+            $this->insert($eventData);
+            $eventId = (int) $this->getInsertID();
+
+            if ($eventId && !empty($audienceIds)) {
+                $rows = array_map(fn($audId) => [
+                    'event_id' => $eventId,
+                    'audience_id' => (int)$audId,
+                ], $audienceIds);
+
+                $this->db->table('event_audience')->insertBatch($rows);
+            }
+
+            $this->db->transComplete();
+
+            if ($this->db->transStatus() === false) {
+                return null;
+            }
+
+            return $eventId ?: null;
+        } catch (\Throwable $e) {
+            log_message('error', 'Model createEventWithAudiences failed: {msg}', ['msg' => $e->getMessage()]);
+            throw $e; // rethrow to be caught by controller
+        }
     }
+
 }

@@ -41,9 +41,7 @@ $routes->get('event_importances/organization/(:num)', [App\Controllers\EventImpo
 $routes->get('events', [\App\Controllers\Events::class, 'index']);
 $routes->get('events/(:num)', [\App\Controllers\Events::class, 'show']);
 $routes->get('events/organization/(:num)', [\App\Controllers\Events::class, 'getEventsByOrganization']);
-$routes->post('events/organization/(:num)/faculty/(:num)', [\App\Controllers\Events::class, 'createEvent']); // for faculty
-$routes->post('events/organization/(:num)/student/(:num)', [\App\Controllers\Events::class, 'createEvent']); // for student_officer
-$routes->post('events/organization/(:num)/admin/(:num)', [\App\Controllers\Events::class, 'createEvent']); // for admin
+$routes->post('events/create', [\App\Controllers\Events::class, 'createEvent']); 
 
 $routes->get('legends', [\App\Controllers\Legends::class, 'index']);
 $routes->get('legends/(:num)', [\App\Controllers\Legends::class, 'show']);

@@ -37,48 +37,64 @@ class Events extends BaseController
         return $this->response->setJSON($data['events']);
     }
 
-    public function createEvent($organizationId, $userId)
+    public function createEvent()
     {
-        if($userId == null || $organizationId == null){
-            return $this->response->setStatusCode(400)->setJSON(['status' => 'error', 'message' => 'User ID and Organization ID are required']);
+        $payload = $this->request->getJSON(true) ?: $this->request->getPost();
+
+        if (!$payload) {
+            return $this->response->setStatusCode(400)
+                ->setJSON(['status' => 'error', 'message' => 'Invalid or empty request body.']);
         }
 
-        if($userId == 1){
-            return $this->response->setStatusCode(403)->setJSON(['status' => 'error', 'message' => 'You do not have permission to create events']);
+        $organizationId = $payload['organization_id'] ?? null;
+        $userId         = $payload['created_by'] ?? null;
+
+        if (!$organizationId || !$userId) {
+            return $this->response->setStatusCode(400)
+                ->setJSON(['status' => 'error', 'message' => 'User ID and Organization ID are required']);
         }
 
-        $title = $this->request->getPost('title');
-        $description = $this->request->getPost('description');
-        $location = $this->request->getPost('location');
-        $startDate = $this->request->getPost('start_date');
-        $endDate = $this->request->getPost('end_date');
-        $startTime = $this->request->getPost('start_time');
-        $endTime = $this->request->getPost('end_time');
-        $categoryId = $this->request->getPost('category_id');
-        $importanceId = $this->request->getPost('importance_id');
-
-        $data = [
-            'title'           => $title,
-            'description'     => $description,
-            'location'        => $location,
-            'start_date'            => $startDate,
-            'end_date'              => $endDate,
-            'start_time'            => $startTime,
-            'end_time'              => $endTime,
-            'category_id'    => $categoryId,
-            'created_by'      => $userId,
-            'organization_id' => $organizationId,
-            'importance_id'  => $importanceId,
+        $eventData = [
+            'title'           => trim($payload['title']),
+            'description'     => $payload['description'] ?? null,
+            'location'        => $payload['location'] ?? null,
+            'start_date'      => $payload['start_date'],
+            'end_date'        => $payload['end_date'],
+            'start_time'      => $payload['start_time'],
+            'end_time'        => $payload['end_time'],
+            'category_id'     => (int) $payload['category_id'],
+            'created_by'      => (int) $userId,
+            'organization_id' => (int) $organizationId,
+            'importance_id'   => (int) $payload['importance_id'],
         ];
 
-        $insertId = $this->eventsModel->createEvent($data);
+        $audienceIds = !empty($payload['audience']) ? array_map('intval', $payload['audience']) : [];
 
-        if ($insertId) {
-            return $this->response->setJSON(['status' => 'success', 'message' => 'Event created successfully', 'event_id' => $insertId]);
-        } else {
-            return $this->response->setStatusCode(500)->setJSON(['status' => 'error', 'message' => 'Failed to create event']);
+        // Debug logging
+        log_message('debug', 'Received event data: {data}', ['data' => json_encode($eventData)]);
+        log_message('debug', 'Received audience IDs: {aud}', ['aud' => json_encode($audienceIds)]);
+
+        try {
+            $eventId = $this->eventsModel->createEventWithAudiences($eventData, $audienceIds);
+
+            if ($eventId) {
+                return $this->response->setJSON([
+                    'status'   => 'success',
+                    'message'  => 'Event created successfully',
+                    'event_id' => $eventId,
+                ]);
+            }
+
+            return $this->response->setStatusCode(500)
+                ->setJSON(['status' => 'error', 'message' => 'Failed to create event']);
+        } catch (\Throwable $e) {
+            log_message('error', 'Create Event failed: {msg}', ['msg' => $e->getMessage()]);
+            return $this->response->setStatusCode(500)
+                ->setJSON(['status' => 'error', 'message' => 'Unexpected server error']);
         }
     }
 
-    
+
+
+
 }
