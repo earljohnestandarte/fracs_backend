@@ -27,6 +27,8 @@ $routes->get('organizations/(:num)', [Organizations::class, 'show']);
 $routes->get('attendances', [\App\Controllers\Attendances::class, 'index']);
 $routes->get('attendances/(:num)', [\App\Controllers\Attendances::class, 'show']);
 $routes->get('attendances/organization', [\App\Controllers\Attendances::class, 'getByStudentAndOrganization']);
+$routes->get('attendances/organization/(:num)', [\App\Controllers\Attendances::class, 'getAttendancesByOrganization']);
+$routes->get('attendances/organization/(:num)/event/(:num)', [\App\Controllers\Attendances::class, 'getAttendancesByEvent']);
 
 $routes->get('categories', [\App\Controllers\Categories::class, 'index']);
 $routes->get('categories/(:num)', [\App\Controllers\Categories::class, 'show']);
@@ -45,6 +47,8 @@ $routes->post('events/organization/(:num)/admin/(:num)', [\App\Controllers\Event
 
 $routes->get('legends', [\App\Controllers\Legends::class, 'index']);
 $routes->get('legends/(:num)', [\App\Controllers\Legends::class, 'show']);
+$routes->get('organization/(:num)/legends', [\App\Controllers\Legends::class, 'getOrganizationLegends']);
+
 
 $routes->get('logs', [\App\Controllers\Logs::class, 'index']);
 $routes->get('logs/(:num)', [\App\Controllers\Logs::class, 'show']);

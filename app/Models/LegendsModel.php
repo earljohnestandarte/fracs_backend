@@ -16,4 +16,10 @@ class LegendsModel extends Model
     {
         return $this->where('id', $id)->first();
     }
+
+    public function getOrganizationLegends($organizationId)
+    {
+        return $this->where('organization_id', $organizationId)
+            ->findAll();
+    }
 }

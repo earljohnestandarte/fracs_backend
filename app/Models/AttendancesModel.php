@@ -49,4 +49,76 @@ class AttendancesModel extends Model
             ->getResultArray();
     }
 
+    public function getAttendancesByOrganization($organizationId)
+    {
+        return $this->db->table('events e')
+            ->select("
+                e.id AS event_id,
+                e.title AS event_title,
+                SUM(CASE WHEN l.value = 'Absent' THEN 1 ELSE 0 END) AS Absent,
+                SUM(CASE WHEN l.value = 'Present' THEN 1 ELSE 0 END) AS Present
+            ")
+            ->join('attendances a', 'e.id = a.event_id', 'left')
+            ->join('legends l', 'a.status_id = l.id', 'left')
+            ->where('e.organization_id', $organizationId)
+            ->groupBy('e.id, e.title')
+            ->get()
+            ->getResultArray();
+    }
+    
+    public function getAttendancesByEvent($organizationId, $eventId)
+    {
+        // Get legends for this organization
+        $legends = $this->db->table('legends')
+            ->where('organization_id', $organizationId)
+            ->get()
+            ->getResultArray();
+
+        $legendMap = [];
+        foreach ($legends as $legend) {
+            $legendMap[strtolower($legend['name'])] = $legend; // keep full row
+        }
+
+        // Fetch all users in this organization
+        $users = $this->db->table('users')
+            ->where('organization_id', $organizationId)
+            ->get()
+            ->getResultArray();
+
+        // Fetch attendance for this event (with legend join)
+        $attendances = $this->db->table('attendances a')
+            ->select('a.user_id, l.name AS status_name, l.value AS status_value')
+            ->join('legends l', 'a.status_id = l.id', 'left')
+            ->where('a.event_id', $eventId)
+            ->get()
+            ->getResultArray();
+
+        $attendanceMap = [];
+        foreach ($attendances as $att) {
+            $attendanceMap[$att['user_id']] = [
+                'status_name'  => $att['status_name'],
+                'status_value' => $att['status_value'],
+            ];
+        }
+
+        // Build final results
+        $results = [];
+        foreach ($users as $user) {
+            $status = $attendanceMap[$user['id']] ?? [
+                'status_name'  => 'Absent',
+                'status_value' => $legendMap['absent']['value'] ?? 'A'
+            ];
+
+            $results[] = [
+                'user_id'      => $user['id'],
+                'email'        => $user['email'],   // since `users` table has no `name`
+                'status_name'  => $status['status_name'],
+                'status_value' => $status['status_value'],
+            ];
+        }
+
+        return $results;
+    }
+
+
 }

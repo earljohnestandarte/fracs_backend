@@ -52,4 +52,30 @@ class Attendances extends BaseController
         ]);
     }
 
+    public function getAttendancesByOrganization($organizationId)
+    {
+        error_log("THIS IS THE ORGANIZATION ID RECEIVED: $organizationId");
+        $attendances = $this->attendanceModel->getAttendancesByOrganization($organizationId);
+
+        if(empty($attendances)){
+            return $this->failNotFound("No attendances found for Organization ID: $organizationId");
+        }
+        
+
+        return $this->respond([
+            'status' => 'success',
+            'message' => 'Attendances retrieved successfully',
+            'data' => $attendances,
+        ]);
+    }
+
+    public function getAttendancesByEvent($organizationId, $eventId)
+    {
+        $data = $this->attendanceModel->getAttendancesByEvent($organizationId, $eventId);
+        return $this->respond($data);
+    }
+
+
+    
+
 }
