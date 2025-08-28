@@ -7,7 +7,7 @@ use CodeIgniter\Model;
 class EventExcuseModel extends Model
 {
     protected $table = 'event_excuses';
-    protected $allowedFields = ['event_id', 'user_id', 'title', 'reason', 'file_path', 'created_at'];
+    protected $allowedFields = ['event_id', 'user_id', 'title', 'reason', 'file_path','status', 'created_at', 'timestamp', 'status_id', 'remarks', 'attachments', 'recorded_by'];
 
     public function getAllExcuses()
     {
@@ -62,11 +62,49 @@ class EventExcuseModel extends Model
             ->findAll();
     }
 
-    public function approveExcuse($excuseId)
+    public function updateStatus($excuseId, $status)
     {
-        return $this->update($excuseId, ['status' => 'approved']);
+        return $this->update($excuseId, ['status' => $status]);
     }
     
+    public function getExcuse($excuseId)
+    {
+        return $this->db->table('event_excuses ee')
+            ->select('ee.*, u.email, e.title AS event_title, e.organization_id')
+            ->join('users u', 'u.id = ee.user_id', 'left')
+            ->join('events e', 'e.id = ee.event_id', 'left')
+            ->where('ee.id', $excuseId)
+            ->get()
+            ->getRowArray();
+    }
+    
+    public function insertAttendance($excuse, $recordedBy)
+    {
+        $db = \Config\Database::connect();
+
+        // Get Excused legend for the user's organization
+        $legend = $db->table('legends')
+            ->where('organization_id', $excuse['organization_id'])
+            ->where('value', 'E')
+            ->get()
+            ->getRowArray();
+
+        if (!$legend) {
+            throw new \Exception("Excused legend not found for organization.");
+        }
+
+        $attendanceData = [
+            'user_id' => $excuse['user_id'],
+            'event_id' => $excuse['event_id'],
+            'timestamp' => date('Y-m-d H:i:s'),
+            'status_id' => $legend['id'],
+            'remarks' => $excuse['reason'],
+            'attachments' => $excuse['file_path'],
+            'recorded_by' => $recordedBy, 
+        ];
+
+        return $db->table('attendances')->insert($attendanceData);
+    }
 
 
 }

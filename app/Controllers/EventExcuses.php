@@ -4,10 +4,13 @@ namespace App\Controllers;
 
 use App\Models\EventExcuseModel;
 use CodeIgniter\RESTful\ResourceController;
+use CodeIgniter\API\ResponseTrait;
 
 class EventExcuses extends BaseController
 {
     protected $excusesModel;
+
+    use ResponseTrait;
 
     public function __construct()
     {
@@ -104,6 +107,37 @@ class EventExcuses extends BaseController
         } else {
             return $this->response->setJSON(['status' => 'error', 'message' => 'Failed to approve excuse']);
         }
+    }
+
+    public function update($excuseId)
+    {
+        $data = $this->request->getJSON(true) ?: $this->request->getPost();
+
+        if (!isset($data['status']) || !isset($data['recorded_by'])) {
+            return $this->response->setStatusCode(400)
+                ->setJSON(['status' => 'error', 'message' => 'Invalid request body.']);
+        }
+
+        $excuse = $this->excusesModel->getExcuse($excuseId);
+        if (!$excuse) {
+            return $this->response->setStatusCode(404)
+                ->setJSON(['status' => 'error', 'message' => 'Excuse not found.']);
+        }
+
+        // Update status
+        $this->excusesModel->updateStatus($excuseId, $data['status']);
+
+        // If approved, insert into attendances
+        if ($data['status'] === 'approved') {
+            try {
+                $this->excusesModel->insertAttendance($excuse, $data['recorded_by']);
+            } catch (\Exception $e) {
+                return $this->response->setStatusCode(500)
+                    ->setJSON(['status' => 'error', 'message' => $e->getMessage()]);
+            }
+        }
+
+        return $this->response->setJSON(['status' => 'success', 'message' => 'Excuse updated.']);
     }
 
 }

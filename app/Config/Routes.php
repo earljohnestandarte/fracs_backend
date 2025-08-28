@@ -61,6 +61,7 @@ $routes->post('excuses/submit', [\App\Controllers\EventExcuses::class, 'submit']
 $routes->get('excuses', [\App\Controllers\EventExcuses::class, 'index']);
 $routes->get('excuses/organization/(:num)', [\App\Controllers\EventExcuses::class, 'getExcusesByOrganization']);
 $routes->get('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'getExcuseByStudentId']);
+$routes->put('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'update']);
 
 $routes->get('organization/audiences', [\App\Controllers\Audiences::class, 'index']);
 $routes->get('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'show']);
