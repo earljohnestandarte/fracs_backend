@@ -79,6 +79,7 @@ class EventsModel extends Model
                 events.end_date,
                 events.start_time,
                 events.end_time,
+                events.organization_id,
                 categories.category_name AS category,
                 users.email AS created_by,
                 organizations.organization_name AS organization,

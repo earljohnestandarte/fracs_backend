@@ -55,6 +55,25 @@ class UsersModel extends Model
         ->findAll();
     }
 
+    public function getUserInAnOrganization($userId, $organizationId) 
+    {
+        return $this->select('
+                users.id,
+                users.email,
+                users.year_level,
+                users.program,
+                users.role_id,
+                roles.role,
+                organizations.organization_name
+            ')
+            ->join('roles', 'roles.id = users.role_id', 'left')
+            ->join('organizations', 'organizations.id = users.organization_id', 'left')
+            ->where('users.id', $userId)
+            ->where('users.organization_id', $organizationId)
+            ->first();
+    }
+
+
     public function updateRole($userId, $roleId) 
     {
         return $this->update($userId, ['role_id' => $roleId]);

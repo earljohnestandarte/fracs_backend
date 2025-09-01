@@ -67,6 +67,18 @@ class Users extends BaseController
         }
     }
 
+    public function getUserInAnOrganization($userId, $organizationId)
+    {
+        $user = $this->userModel->getUserInAnOrganization($userId, $organizationId);
 
+        if(empty($user)) {
+            return $this->failNotFound("No user found for Organization ID $organizationId");
+        }
 
+        return $this->respond([
+            'status'  => 'success',
+            'message' => 'User retrieved successfully',
+            'data'    => $user,
+        ]);
+    }
 }   
