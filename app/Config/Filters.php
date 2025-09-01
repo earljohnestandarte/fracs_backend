@@ -50,12 +50,17 @@ class Filters extends BaseFilters
      *
      * @var array{before: list<string>, after: list<string>}
      */
+    //fix cors issue add cors here and also in after :)
+    //cors filter is created in app/Filters/Cors.php
+    //cors issue (debug purpose only para dali masearch) allow all origins, methods and headers, for production change the * to your frontend domain
     public array $required = [
         'before' => [
+            'cors',   //to fix cors issue add cors here and also in after :)
             'forcehttps', // Force Global Secure Requests
             'pagecache',  // Web Page Caching
         ],
         'after' => [
+            'cors', //add cors here too
             'pagecache',   // Web Page Caching
             'performance', // Performance Metrics
             'toolbar',     // Debug Toolbar
