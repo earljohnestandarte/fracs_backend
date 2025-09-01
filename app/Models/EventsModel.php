@@ -127,4 +127,34 @@ class EventsModel extends Model
         }
     }
 
+    public function updateEvent(int $eventId, array $eventData, array $audienceIds = []): bool
+    {
+        try {
+            $this->db->transStart();
+
+            $this->update($eventId, $eventData);
+
+            $this->db->table('event_audience')
+                ->where('event_id', $eventId)
+                ->delete();
+
+            if (!empty($audienceIds)) {
+                $rows = array_map(fn($audId) => [
+                    'event_id'    => $eventId,
+                    'audience_id' => (int) $audId,
+                ], $audienceIds);
+
+                $this->db->table('event_audience')->insertBatch($rows);
+            }
+
+            $this->db->transComplete();
+
+            return $this->db->transStatus(); // true if success, false if failed
+        } catch (\Throwable $e) {
+            log_message('error', 'Model updateEvent failed: {msg}', ['msg' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
+
 }

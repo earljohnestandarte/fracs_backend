@@ -42,6 +42,7 @@ $routes->get('events', [\App\Controllers\Events::class, 'index']);
 $routes->get('events/(:num)', [\App\Controllers\Events::class, 'show']);
 $routes->get('events/organization/(:num)', [\App\Controllers\Events::class, 'getEventsByOrganization']);
 $routes->post('events/create', [\App\Controllers\Events::class, 'createEvent']); 
+$routes->put('events/(:num)', [\App\Controllers\Events::class, 'update']);
 
 $routes->get('legends', [\App\Controllers\Legends::class, 'index']);
 $routes->get('legends/(:num)', [\App\Controllers\Legends::class, 'show']);
