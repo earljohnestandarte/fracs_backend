@@ -72,6 +72,28 @@ class UsersModel extends Model
             ->where('users.organization_id', $organizationId)
             ->first();
     }
+    
+    public function searchUsersInOrganization($query, $organizationId)
+    {
+        return $this->select('
+                    users.id,
+                    users.email,
+                    users.year_level,
+                    users.program,
+                    users.role_id,
+                    roles.role,
+                    organizations.organization_name
+                ')
+                ->join('roles', 'roles.id = users.role_id', 'left')
+                ->join('organizations', 'organizations.id = users.organization_id', 'left')
+                ->where('users.organization_id', $organizationId)
+                ->groupStart()
+                    ->like('users.id', $query)
+                    ->orLike('users.email', $query)
+                ->groupEnd()
+                ->findAll();
+    }
+
 
 
     public function updateRole($userId, $roleId) 

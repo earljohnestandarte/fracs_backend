@@ -81,4 +81,28 @@ class Users extends BaseController
             'data'    => $user,
         ]);
     }
+
+    public function searchUserInAnOrganization()
+    {
+        $query = $this->request->getGet('query');
+        $organizationId = $this->request->getGet('organizationId');
+
+        if (!$query || !$organizationId) {
+            return $this->failValidationErrors("Both 'query' and 'organizationId' are required");
+        }
+
+        // Call the model method to search users
+        $users = $this->userModel->searchUsersInOrganization($query, $organizationId);
+
+        if (empty($users)) {
+            return $this->failNotFound("No users found matching '$query' in Organization ID $organizationId");
+        }
+
+        return $this->respond([
+            'status'  => 'success',
+            'message' => 'Users retrieved successfully',
+            'data'    => $users,
+        ]);
+    }
+
 }   

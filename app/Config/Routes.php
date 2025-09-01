@@ -13,6 +13,7 @@ $routes->get('/', 'Home::index');
 
 $routes->get('users', [Users::class, 'index']);
 $routes->get('users/(:num)', [Users::class, 'show']);
+$routes->get('users/search', [Users::class, 'searchUserInAnOrganization']);
 $routes->get('users/organization/(:num)', [Users::class, 'getUsersByOrganization']);
 $routes->get('users/(:num)/organization/(:num)', [Users::class, 'getUserInAnOrganization']);
 $routes->put('users/updateRole/(:num)', [Users::class, 'updateRole']);
@@ -26,6 +27,7 @@ $routes->get('organizations', [Organizations::class, 'index']);
 $routes->get('organizations/(:num)', [Organizations::class, 'show']);
 
 $routes->get('attendances', [\App\Controllers\Attendances::class, 'index']);
+$routes->post('attendances', [\App\Controllers\Attendances::class, 'add']);
 $routes->get('attendances/(:num)', [\App\Controllers\Attendances::class, 'show']);
 $routes->get('attendances/organization', [\App\Controllers\Attendances::class, 'getByStudentAndOrganization']);
 $routes->get('attendances/organization/(:num)', [\App\Controllers\Attendances::class, 'getAttendancesByOrganization']);

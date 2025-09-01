@@ -8,6 +8,18 @@ class AttendancesModel extends Model
 {
     protected $table = 'attendances';
 
+    protected $primaryKey = 'id';
+
+    protected $allowedFields = [
+        'user_id',
+        'event_id',
+        'status_id',
+        'remarks',
+        'recorded_by',
+        'timein',
+        'timeout',
+    ];
+
     public function getAttendances()
     {
         return $this->findAll();
@@ -17,6 +29,31 @@ class AttendancesModel extends Model
     {
         return $this->where('id', $id)->first();
     }
+
+    public function exists($userId, $eventId)
+    {
+        return $this->where('user_id', $userId)
+                    ->where('event_id', $eventId)
+                    ->countAllResults() > 0;
+    }
+
+    public function recordTimeout($userId, $eventId)
+    {
+        // Get the existing attendance record
+        $attendance = $this->where('user_id', $userId)
+                        ->where('event_id', $eventId)
+                        ->first();
+
+        if (!$attendance) {
+            return false; // No record to update
+        }
+
+        // Update the timeout
+        return $this->update($attendance['id'], [
+            'timeout' => date('Y-m-d H:i:s')
+        ]);
+    }
+
 
     public function getAttendanceWithEvents($studentId, $organizationId) // to be modified
     {
@@ -28,7 +65,8 @@ class AttendancesModel extends Model
                 e.end_date,
                 e.location,
                 a.id AS attendance_id,
-                a.timestamp,
+                a.timein,
+                a.timeout,
                 a.remarks,
                 l.name AS status_name,
                 l.value AS status_value
