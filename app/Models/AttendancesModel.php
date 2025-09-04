@@ -55,7 +55,7 @@ class AttendancesModel extends Model
     }
 
 
-    public function getAttendanceWithEvents($studentId, $organizationId) // to be modified
+    public function getAttendanceWithEvents($studentId, $organizationId)
     {
         return $this->db->table('events e')
             ->select('
@@ -68,8 +68,8 @@ class AttendancesModel extends Model
                 a.timein,
                 a.timeout,
                 a.remarks,
-                l.name AS status_name,
-                l.value AS status_value
+                COALESCE(l.name, "Absent") AS status_name,
+                COALESCE(l.value, "A") AS status_value
             ')
             ->join('attendances a', 'e.id = a.event_id AND a.user_id = ' . $this->db->escape($studentId), 'left')
             ->join('legends l', 'a.status_id = l.id', 'left')
@@ -77,6 +77,7 @@ class AttendancesModel extends Model
             ->get()
             ->getResultArray();
     }
+
 
     public function getStatusLegends($organizationId)
     {
@@ -93,6 +94,11 @@ class AttendancesModel extends Model
             ->select("
                 e.id AS event_id,
                 e.title AS event_title,
+                e.start_date,
+                e.end_date,
+                e.start_time,
+                e.end_time,
+                e.location,
                 SUM(CASE WHEN l.value = 'P' THEN 1 ELSE 0 END) AS Present,
                 SUM(CASE WHEN l.value = 'L' THEN 1 ELSE 0 END) AS Late,
                 SUM(CASE WHEN l.value = 'E' THEN 1 ELSE 0 END) AS Excused,
@@ -124,7 +130,7 @@ class AttendancesModel extends Model
         // Fetch all users in this organization (students only)
         $users = $this->db->table('users')
             ->where('organization_id', $organizationId)
-            ->whereIn('role_id', [1, 2]) // ✅ only students
+            ->whereIn('role_id', [1, 2]) //only students
             ->get()
             ->getResultArray();
 
@@ -132,7 +138,7 @@ class AttendancesModel extends Model
         $attendances = $this->db->table('attendances a')
             ->select('a.user_id, l.name AS status_name, l.value AS status_value')
             ->join('legends l', 'a.status_id = l.id', 'left')
-            ->join('users u', 'u.id = a.user_id') // ✅ needed for role filter
+            ->join('users u', 'u.id = a.user_id') //needed for role filter
             ->where('a.event_id', $eventId)
             ->whereIn('u.role_id', [1, 2])
             ->get()
@@ -151,7 +157,7 @@ class AttendancesModel extends Model
         foreach ($users as $user) {
             $status = $attendanceMap[$user['id']] ?? [
                 'status_name'  => 'Absent',
-                'status_value' => $legendMap['absent']['value'] ?? 'A', // ✅ fallback
+                'status_value' => $legendMap['absent']['value'] ?? 'A', //fallback
             ];
 
             $results[] = [

@@ -96,7 +96,6 @@ class EventExcuseModel extends Model
         $attendanceData = [
             'user_id' => $excuse['user_id'],
             'event_id' => $excuse['event_id'],
-            'timestamp' => date('Y-m-d H:i:s'),
             'status_id' => $legend['id'],
             'remarks' => $excuse['reason'],
             'attachments' => $excuse['file_path'],
