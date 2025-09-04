@@ -93,19 +93,21 @@ class AttendancesModel extends Model
             ->select("
                 e.id AS event_id,
                 e.title AS event_title,
-                SUM(CASE WHEN l.value = 'Present' THEN 1 ELSE 0 END) AS Present,
-                SUM(CASE WHEN l.value IS NULL OR l.value = 'Absent' THEN 1 ELSE 0 END) AS Absent
+                SUM(CASE WHEN l.value = 'P' THEN 1 ELSE 0 END) AS Present,
+                SUM(CASE WHEN l.value = 'L' THEN 1 ELSE 0 END) AS Late,
+                SUM(CASE WHEN l.value = 'E' THEN 1 ELSE 0 END) AS Excused,
+                (COUNT(u.id) - COUNT(a.id)) AS Absent
             ")
-            ->join('attendances a', 'e.id = a.event_id', 'left')
+            ->join('users u', 'u.organization_id = e.organization_id') // ensures all users counted
+            ->join('attendances a', 'a.event_id = e.id AND a.user_id = u.id', 'left')
             ->join('legends l', 'a.status_id = l.id', 'left')
-            ->join('users u', 'u.organization_id = e.organization_id', 'left') // ensure all users are included
             ->where('e.organization_id', $organizationId)
+            ->whereIn('u.role_id', [1, 2])
             ->groupBy('e.id, e.title')
             ->get()
             ->getResultArray();
     }
-
-    
+  
     public function getAttendancesByEvent($organizationId, $eventId)
     {
         // Get legends for this organization
@@ -116,20 +118,23 @@ class AttendancesModel extends Model
 
         $legendMap = [];
         foreach ($legends as $legend) {
-            $legendMap[strtolower($legend['name'])] = $legend; // keep full row
+            $legendMap[strtolower($legend['name'])] = $legend; // e.g. "absent" => full row
         }
 
-        // Fetch all users in this organization
+        // Fetch all users in this organization (students only)
         $users = $this->db->table('users')
             ->where('organization_id', $organizationId)
+            ->whereIn('role_id', [1, 2]) // ✅ only students
             ->get()
             ->getResultArray();
 
-        // Fetch attendance for this event (with legend join)
+        // Fetch attendance for this event
         $attendances = $this->db->table('attendances a')
             ->select('a.user_id, l.name AS status_name, l.value AS status_value')
             ->join('legends l', 'a.status_id = l.id', 'left')
+            ->join('users u', 'u.id = a.user_id') // ✅ needed for role filter
             ->where('a.event_id', $eventId)
+            ->whereIn('u.role_id', [1, 2])
             ->get()
             ->getResultArray();
 
@@ -146,12 +151,12 @@ class AttendancesModel extends Model
         foreach ($users as $user) {
             $status = $attendanceMap[$user['id']] ?? [
                 'status_name'  => 'Absent',
-                'status_value' => $legendMap['absent']['value'] ?? 'A'
+                'status_value' => $legendMap['absent']['value'] ?? 'A', // ✅ fallback
             ];
 
             $results[] = [
                 'user_id'      => $user['id'],
-                'email'        => $user['email'],   // since `users` table has no `name`
+                'email'        => $user['email'], // change if you have a `name` column
                 'status_name'  => $status['status_name'],
                 'status_value' => $status['status_value'],
             ];
@@ -159,6 +164,4 @@ class AttendancesModel extends Model
 
         return $results;
     }
-
-
 }
