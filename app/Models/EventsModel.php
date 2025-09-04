@@ -68,6 +68,33 @@ class EventsModel extends Model
         return $this->where('category_id', $categoryId)->findAll();
     }
 
+    public function deleteByOrg($eventId, $organizationId)
+    {
+        $event = $this->where('id', $eventId)
+                    ->where('organization_id', $organizationId)
+                    ->first();
+
+        if (!$event) {
+            log_message('debug', "Event not found: $eventId Org: $organizationId");
+            return false; 
+        }
+
+        try {
+            // Delete related attendances first
+            $this->db->table('attendances')->where('event_id', $eventId)->delete();
+            $this->db->table('event_excuses')->where('event_id', $eventId)->delete();
+
+            // Then delete the event
+            $result = $this->delete($eventId);
+            log_message('debug', "Delete result: " . var_export($result, true));
+            return $result;
+        } catch (\Throwable $e) {
+            log_message('error', 'DeleteByOrg exception: ' . $e->getMessage());
+            throw $e;
+        }
+    }
+
+
     public function getEventsByOrganization($organizationId)
     {
         return $this->select('

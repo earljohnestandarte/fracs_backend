@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\EventsModel;
+use CodeIgniter\HTTP\ResponseInterface;
 
 class Events extends BaseController
 {
@@ -35,6 +36,32 @@ class Events extends BaseController
             return $this->response->setStatusCode(404)->setJSON(['error' => "No events found for organization ID $organizationId"]);
         }
         return $this->response->setJSON($data['events']);
+    }
+
+    public function delete($id = null)
+    {
+        $organizationId = $this->request->getGet('organizationId'); // GET param
+        log_message('debug', 'EventId: ' . $id . ' OrgId: ' . $organizationId);
+
+        if (!$id || !$organizationId) {
+            return $this->response->setStatusCode(400)
+                                ->setJSON(['error' => 'Event ID and Organization ID are required']);
+        }
+
+        try {
+            $deleted = $this->eventsModel->deleteByOrg($id, $organizationId);
+        } catch (\Exception $e) {
+            log_message('error', 'Delete exception: ' . $e->getMessage());
+            return $this->response->setStatusCode(500)
+                                ->setJSON(['error' => 'Internal server error']);
+        }
+
+        if ($deleted) {
+            return $this->response->setJSON(['message' => 'Event deleted successfully']);
+        } else {
+            return $this->response->setStatusCode(403)
+                                ->setJSON(['error' => 'Event not found or access denied']);
+        }
     }
 
     public function createEvent()
