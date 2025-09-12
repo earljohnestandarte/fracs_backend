@@ -19,7 +19,12 @@ class Categories extends BaseController
     public function index()
     {
         $categories = $this->categoriesModel->findAll();
-        return $this->response->setJSON($categories);
+        //return $this->response->setJSON($categories);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Categories retrieved successfully',
+            'data' => $categories
+        ], 200);
     }
 
     public function show($id)
@@ -28,7 +33,12 @@ class Categories extends BaseController
         if (!$category) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Category with ID $id not found.");
         }
-        return $this->response->setJSON($category);
+        //return $this->response->setJSON($category);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Category retrieved successfully',
+            'data' => $category
+        ], 200);
     }
 
     public function getCategoriesByOrganization($organizationId)
@@ -36,7 +46,11 @@ class Categories extends BaseController
         $categories = $this->categoriesModel->getCategoriesByOrganization($organizationId);
 
         if (empty($categories)) {
-            return $this->failNotFound("No categories found for Organization ID $organizationId");
+            //return $this->failNotFound("No categories found for Organization ID $organizationId");
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => "No categories found for Organization ID $organizationId"]
+            ], 404);
         }
 
         return $this->respond([
