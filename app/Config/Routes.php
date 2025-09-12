@@ -21,24 +21,26 @@ $routes->post('auth/login', [Auth::class, 'login']);
 // $routes->get('users/(:num)', [Users::class, 'show']);
 
 
-//User related routes
-$routes->get('users/search', [Users::class, 'searchUserInAnOrganization']);
-$routes->get('users/organization/(:num)', [Users::class, 'getUsersByOrganization']);
-$routes->get('users/(:num)/organization/(:num)', [Users::class, 'getUserInAnOrganization']);
-$routes->put('users/updateRole/(:num)', [Users::class, 'updateRole']);
+//User related routes || should modify frontend payload to send organizationId as query param  
+$routes->get('users', [Users::class, 'getUsersByOrganization']); //controller should be modified to accept query params(?organizationId={orgId}) || replaces /users/organization/{id}
+$routes->get('users/(:num)/organization', [Users::class, 'getUserInAnOrganization']); //controller should be modified to accept query params({userId}?organizationId={orgId) || replaces /users/{id}/organization/{id}
+$routes->get('users', [Users::class, 'searchUserInAnOrganization']); //controller should be modified to accept query params(search?query=..) || replaces /users/search
+$routes->put('users/(:num)/role', [Users::class, 'updateRole']); 
 
 // $routes->get('roles', [Roles::class, 'index']);
 // $routes->get('roles/(:num)', [Roles::class, 'show']);
 
+
 // $routes->get('organizations', [Organizations::class, 'index']);
 // $routes->get('organizations/(:num)', [Organizations::class, 'show']);
+
 
 // $routes->get('attendances', [\App\Controllers\Attendances::class, 'index']);
 // $routes->get('attendances/(:num)', [\App\Controllers\Attendances::class, 'show']);
 $routes->post('attendances', [\App\Controllers\Attendances::class, 'add']);
-$routes->get('attendances/organization', [\App\Controllers\Attendances::class, 'getByStudentAndOrganization']);
-$routes->get('attendances/organization/(:num)', [\App\Controllers\Attendances::class, 'getAttendancesByOrganization']);
-$routes->get('attendances/organization/(:num)/event/(:num)', [\App\Controllers\Attendances::class, 'getAttendancesByEvent']);
+$routes->get('attendances', [\App\Controllers\Attendances::class, 'getAttendancesByOrganization']); //controller should be modified to accept query params(?organizationId={orgId}) || replaces /attendances/organization/{id}
+$routes->get('attendances', [\App\Controllers\Attendances::class, 'getAttendancesByEvent']); //controller should be modified to accept query params(?organizationId={orgId}&eventId={eventId}) || replaces /attendances/organization/{id}/event/{id}
+$routes->get('attendances', [\App\Controllers\Attendances::class, 'getByStudentAndOrganization']); ////controller should be modified to accept query params(?studentId={id}&organizationId={orgId}) || replaces /attendances/organization
 
 // $routes->get('categories', [\App\Controllers\Categories::class, 'index']);
 // $routes->get('categories/(:num)', [\App\Controllers\Categories::class, 'show']);
