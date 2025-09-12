@@ -22,21 +22,37 @@ class Notifications extends BaseController
         
         $token = str_replace('Bearer ', '', $authHeader);
         if (!$token) {
-            return $this->failUnauthorized('Unauthorized');
+            //return $this->failUnauthorized('Unauthorized');
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Unauthorized']
+            ], 401);
+
         }
         
         $jwt = new \App\Libraries\JWTService();
         $data = $jwt->decodeToken($token);  // note: decode only, no need to re-validate
         
         if (!$data || !isset($data->userId)) {
-            return $this->failUnauthorized('Unauthorized');
+            //return $this->failUnauthorized('Unauthorized');
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Unauthorized']
+            ], 401);
+
         }
 
         $userId = $data->userId;
 
         $notifications = $this->notificationsModel->getNotifications($userId);
 
-        return $this->respond($notifications);
+        //return $this->respond($notifications);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Notifications retrieved successfully',
+            'data' => $notifications
+        ], 200);
+
     }
     
 
@@ -46,9 +62,20 @@ class Notifications extends BaseController
         $notification = $this->notificationsModel->getNotificationById($id);
 
         if (!$notification) {
-            return $this->failNotFound("Notification with ID $id not found");
+            //return $this->failNotFound("Notification with ID $id not found");
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => "Notification with ID $id not found"]
+            ], 404);
+
         }
 
-        return $this->respond($notification);
+        //return $this->respond($notification);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Notification retrieved successfully',
+            'data' => $notification
+        ], 200);
+        
     }
 }
