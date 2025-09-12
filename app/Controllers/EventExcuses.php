@@ -21,7 +21,12 @@ class EventExcuses extends BaseController
     public function index()
     {
         $data['excuses'] = $this->excusesModel->getAllExcuses();
-        return $this->response->setJSON($data['excuses']);
+        //return $this->response->setJSON($data['excuses']);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Excuses retrieved successfully',
+            'data' => $data['excuses']
+        ], 200);
     }
     public function submit()
     {
@@ -86,7 +91,13 @@ class EventExcuses extends BaseController
                 ->setJSON([]);
         }
 
-        return $this->response->setJSON($excuses);
+        //return $this->response->setJSON($excuses);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Excuses retrieved successfully',
+            'data' => $excuses
+        ], 200);
+
     }
 
 
@@ -94,20 +105,39 @@ class EventExcuses extends BaseController
     {
         $excuse = $this->excusesModel->getExcuseByStudentId($studentId);    
         if (empty($excuse)) {
-            return $this->response
-                ->setStatusCode(200)
-                ->setJSON(['error' => "No excuse found for student ID $studentId"]);
+            // return $this->response
+            //     ->setStatusCode(200)
+            //     ->setJSON(['error' => "No excuse found for student ID $studentId"]);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => "No excuse found for student ID $studentId"]
+            ], 404);
+
         }
-        return $this->response->setJSON($excuse);
+        //return $this->response->setJSON($excuse);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Excuse retrieved successfully',
+            'data' => $excuse
+        ], 200);
     }
 
     public function approveExcuse($excuseId)
     {
         $result = $this->excusesModel->approveExcuse($excuseId);
         if ($result) {
-            return $this->response->setJSON(['status' => 'success', 'message' => 'Excuse approved successfully']);
+            //return $this->response->setJSON(['status' => 'success', 'message' => 'Excuse approved successfully']);
+            return $this ->respond([
+                'status' => 'success',
+                'messages' => 'Excuse approved successfully',
+                'data' => $result
+            ], 200);
         } else {
-            return $this->response->setJSON(['status' => 'error', 'message' => 'Failed to approve excuse']);
+            //return $this->response->setJSON(['status' => 'error', 'message' => 'Failed to approve excuse']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Failed to approve excuse']
+            ], 500);
         }
     }
 
@@ -116,14 +146,24 @@ class EventExcuses extends BaseController
         $data = $this->request->getJSON(true) ?: $this->request->getPost();
 
         if (!isset($data['status']) || !isset($data['recorded_by'])) {
-            return $this->response->setStatusCode(400)
-                ->setJSON(['status' => 'error', 'message' => 'Invalid request body.']);
+            // return $this->response->setStatusCode(400)
+            //     ->setJSON(['status' => 'error', 'message' => 'Invalid request body.']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Invalid request body.']
+            ], 400);
+
         }
 
         $excuse = $this->excusesModel->getExcuse($excuseId);
         if (!$excuse) {
-            return $this->response->setStatusCode(404)
-                ->setJSON(['status' => 'error', 'message' => 'Excuse not found.']);
+            // return $this->response->setStatusCode(404)
+            //     ->setJSON(['status' => 'error', 'message' => 'Excuse not found.']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Excuse not found.']
+            ], 404);
+
         }
 
         // Update status
@@ -134,12 +174,22 @@ class EventExcuses extends BaseController
             try {
                 $this->excusesModel->insertAttendance($excuse, $data['recorded_by']);
             } catch (\Exception $e) {
-                return $this->response->setStatusCode(500)
-                    ->setJSON(['status' => 'error', 'message' => $e->getMessage()]);
+                // return $this->response->setStatusCode(500)
+                //     ->setJSON(['status' => 'error', 'message' => $e->getMessage()]);
+                return $this ->respond([
+                    'status' => 'error',
+                    'messages' => ['error' => $e->getMessage()]
+                ], 500);
+
             }
         }
 
-        return $this->response->setJSON(['status' => 'success', 'message' => 'Excuse updated.']);
+        //return $this->response->setJSON(['status' => 'success', 'message' => 'Excuse updated.']);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Excuse updated.'
+        ], 200);
+
     }
 
     public function update($id)
@@ -149,8 +199,13 @@ class EventExcuses extends BaseController
         $files = $this->request->getFiles();
 
         if (!isset($input['title']) || !isset($input['reason'])) {
-            return $this->response->setStatusCode(400)
-                                ->setJSON(['status' => 'error', 'message' => 'Title and reason are required']);
+            // return $this->response->setStatusCode(400)
+            //                     ->setJSON(['status' => 'error', 'message' => 'Title and reason are required']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Title and reason are required']
+            ], 400);
+
         }
 
         $uploadedFiles = [];
@@ -166,8 +221,13 @@ class EventExcuses extends BaseController
 
         $excuse = $this->excusesModel->find($id);
         if (!$excuse) {
-            return $this->response->setStatusCode(404)
-                                ->setJSON(['status' => 'error', 'message' => 'Excuse not found']);
+            // return $this->response->setStatusCode(404)
+            //                     ->setJSON(['status' => 'error', 'message' => 'Excuse not found']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Excuse not found']
+            ], 404);
+
         }
 
         $existingFiles = $excuse['file_path'] ? json_decode($excuse['file_path'], true) : [];
@@ -183,14 +243,26 @@ class EventExcuses extends BaseController
         $updated = $this->excusesModel->update($id, $data);
 
         if ($updated) {
-            return $this->response->setJSON([
-                'status'  => 'success',
-                'message' => 'Excuse updated successfully',
-                'data'    => $this->excusesModel->find($id)
-            ]);
+            // return $this->response->setJSON([
+            //     'status'  => 'success',
+            //     'message' => 'Excuse updated successfully',
+            //     'data'    => $this->excusesModel->find($id)
+            // ]);
+            return $this ->respond([
+                'status' => 'success',
+                'messages' => 'Excuse updated successfully',
+                'data' => $this->excusesModel->find($id)
+            ], 200);
+
+
         } else {
-            return $this->response->setStatusCode(500)
-                                ->setJSON(['status' => 'error', 'message' => 'Failed to update excuse']);
+            // return $this->response->setStatusCode(500)
+            //                     ->setJSON(['status' => 'error', 'message' => 'Failed to update excuse']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Failed to update excuse']
+            ], 500);
+
         }
     }
     
@@ -200,9 +272,14 @@ class EventExcuses extends BaseController
         $excuse = $this->excusesModel->getExcuse($excuseId);
 
         if (!$excuse) {
-            return $this->response
-                ->setStatusCode(404)
-                ->setJSON(['status' => 'error', 'message' => 'Excuse not found']);
+            // return $this->response
+            //     ->setStatusCode(404)
+            //     ->setJSON(['status' => 'error', 'message' => 'Excuse not found']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Excuse not found']
+            ], 404);
+
         }
 
         // Delete associated files from the server
@@ -222,10 +299,20 @@ class EventExcuses extends BaseController
         $deleted = $this->excusesModel->deleteExcuse($excuseId);
 
         if ($deleted) {
-            return $this->response->setJSON(['status' => 'success', 'message' => 'Excuse deleted successfully']);
+            //return $this->response->setJSON(['status' => 'success', 'message' => 'Excuse deleted successfully']);
+            return $this ->respond([
+                'status' => 'success',
+                'messages' => 'Excuse deleted successfully'
+            ], 200);
+
         } else {
-            return $this->response->setStatusCode(500)
-                ->setJSON(['status' => 'error', 'message' => 'Failed to delete excuse']);
+            // return $this->response->setStatusCode(500)
+            //     ->setJSON(['status' => 'error', 'message' => 'Failed to delete excuse']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Failed to delete excuse']
+            ], 500);    
+
         }
     }
 
@@ -235,29 +322,49 @@ class EventExcuses extends BaseController
         $excuse = $this->excusesModel->getExcuse($excuseId);
 
         if (!$excuse || empty($excuse['file_path'])) {
-            return $this->response
-                ->setStatusCode(404)
-                ->setJSON(['status' => 'error', 'message' => 'File not found']);
+            // return $this->response
+            //     ->setStatusCode(404)
+            //     ->setJSON(['status' => 'error', 'message' => 'File not found']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'File not found']
+            ], 404);
+
         }
 
         $files = json_decode($excuse['file_path'], true);
 
         if (empty($files)) {
-            return $this->response
-                ->setStatusCode(404)
-                ->setJSON(['status' => 'error', 'message' => 'File not found']);
+            // return $this->response
+            //     ->setStatusCode(404)
+            //     ->setJSON(['status' => 'error', 'message' => 'File not found']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'File not found']
+            ], 404);
+
         }
 
         // For simplicity, download the first file
         $filePath = WRITEPATH . $files[0];
 
         if (!file_exists($filePath)) {
-            return $this->response
-                ->setStatusCode(404)
-                ->setJSON(['status' => 'error', 'message' => 'File not found on server']);
+            // return $this->response
+            //     ->setStatusCode(404)
+            //     ->setJSON(['status' => 'error', 'message' => 'File not found on server']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'File not found on server']
+            ], 404);
+
         }
 
-        return $this->response->download($filePath, null);
+        // return $this->response->download($filePath, null);
+        return $this ->response([
+            'status' => 'success',
+            'messages' => 'File download initiated'
+        ], 200)->download($filePath, null);
+
     }
 
     
@@ -266,18 +373,32 @@ class EventExcuses extends BaseController
         $excuse = $this->excusesModel->getExcuse($excuseId);
 
         if (!$excuse || empty($excuse['file_path'])) {
-            return $this->response->setStatusCode(404)->setJSON(['status'=>'error','message'=>'File not found']);
+            //return $this->response->setStatusCode(404)->setJSON(['status'=>'error','message'=>'File not found']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'File not found']
+            ], 404);
+
         }
 
         $files = json_decode($excuse['file_path'], true);
         if (empty($files)) {
-            return $this->response->setStatusCode(404)->setJSON(['status'=>'error','message'=>'File not found']);
+            //return $this->response->setStatusCode(404)->setJSON(['status'=>'error','message'=>'File not found']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'File not found']
+            ], 404);
+
         }
 
         $filePath = WRITEPATH . $files[0]; // Make sure this path is correct
 
         if (!file_exists($filePath)) {
-            return $this->response->setStatusCode(404)->setJSON(['status'=>'error','message'=>'File not found']);
+            //return $this->response->setStatusCode(404)->setJSON(['status'=>'error','message'=>'File not found']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'File not found']
+            ], 404);
         }
 
         // Manually serve the file
