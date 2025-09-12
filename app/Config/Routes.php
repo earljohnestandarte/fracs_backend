@@ -82,8 +82,8 @@ $routes->delete('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'delete
 $routes->get('excuses/(:any)/file/download', [\App\Controllers\EventExcuses::class, 'downloadFile']);
 $routes->get('excuses/(:any)/file/view/', [\App\Controllers\EventExcuses::class, 'viewFile']);
 
-// $routes->get('organization/audiences', [\App\Controllers\Audiences::class, 'index']);
-// $routes->get('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'show']);
+// $routes->get('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'index']); // replaces organization/audiences
+// $routes->get('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'show']); //organization/(:num)/audiences
 $routes->post('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'create']);
 $routes->put('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'update']);
 $routes->delete('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'delete']);
