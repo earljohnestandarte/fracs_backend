@@ -19,7 +19,13 @@ class Users extends BaseController
     public function index()
     {
         $users = $this->userModel->findAll();
-        return $this->response->setJSON($users);
+        //return $this->response->setJSON($users);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Users retrieved successfully',
+            'data' => $users
+        ], 200);
+
     }
 
     public function show($id)
@@ -28,7 +34,13 @@ class Users extends BaseController
         if (!$user) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException("User with ID $id not found.");
         }
-        return $this->response->setJSON($user);
+        //return $this->response->setJSON($user);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'User retrieved successfully',
+            'data' => $user
+        ], 200);    
+
     }
 
     public function getUsersByOrganization($organizationId)
@@ -36,7 +48,12 @@ class Users extends BaseController
         $users = $this->userModel->getUsersByOrganization($organizationId);
 
         if(empty($users)) {
-            return $this->failNotFound("No users found for Organization ID $organizationId");
+            //return $this->failNotFound("No users found for Organization ID $organizationId");
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => "No users found for Organization ID $organizationId"]
+            ], 404);
+
         }
 
         return $this->respond([
@@ -53,7 +70,12 @@ class Users extends BaseController
         error_log("Updating userId: $userId");
 
         if (!$userId || !isset($input['roleId'])) {
-            return $this->response->setJSON(['status' => 'error', 'message' => 'User ID and roleId are required']);
+            //return $this->response->setJSON(['status' => 'error', 'message' => 'User ID and roleId are required']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'User ID and roleId are required']
+            ], 400);
+
         }
 
         $roleId = $input['roleId'];
@@ -61,9 +83,19 @@ class Users extends BaseController
         error_log("NOW THEEEEE userId: $userId");
 
         if ($this->userModel->updateRole($userId, $roleId)) {
-            return $this->response->setJSON(['status' => 'success', 'message' => 'Role updated successfully']);
+            //return $this->response->setJSON(['status' => 'success', 'message' => 'Role updated successfully']);
+            return $this ->respond([
+                'status' => 'success',
+                'messages' => 'Role updated successfully'
+            ], 200);
+
         } else {
-            return $this->response->setJSON(['status' => 'error', 'message' => 'No changes made or user not found']);
+            //return $this->response->setJSON(['status' => 'error', 'message' => 'No changes made or user not found']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'No changes made or user not found']
+            ], 400);
+
         }
     }
 
@@ -72,7 +104,12 @@ class Users extends BaseController
         $user = $this->userModel->getUserInAnOrganization($userId, $organizationId);
 
         if(empty($user)) {
-            return $this->failNotFound("No user found for Organization ID $organizationId");
+            //return $this->failNotFound("No user found for Organization ID $organizationId");
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => "No user found for Organization ID $organizationId"]
+            ], 404);
+
         }
 
         return $this->respond([
@@ -88,14 +125,24 @@ class Users extends BaseController
         $organizationId = $this->request->getGet('organizationId');
 
         if (!$query || !$organizationId) {
-            return $this->failValidationErrors("Both 'query' and 'organizationId' are required");
+            //return $this->failValidationErrors("Both 'query' and 'organizationId' are required");
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => "Both 'query' and 'organizationId' are required"]
+            ], 400);
+
         }
 
         // Call the model method to search users
         $users = $this->userModel->searchUsersInOrganization($query, $organizationId);
 
         if (empty($users)) {
-            return $this->failNotFound("No users found matching '$query' in Organization ID $organizationId");
+            //return $this->failNotFound("No users found matching '$query' in Organization ID $organizationId");
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => "No users found matching '$query' in Organization ID $organizationId"]
+            ], 404);
+            
         }
 
         return $this->respond([
