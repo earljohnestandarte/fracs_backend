@@ -19,7 +19,12 @@ class Legends extends BaseController
     public function index()
     {
         $data['legends'] = $this->legendsModel->getLegends();
-        return view('legends/index', $data);
+        //return view('legends/index', $data);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Legends retrieved successfully',
+            'data' => $data['legends']
+        ], 200);
     }
 
     public function show($id)
@@ -28,7 +33,13 @@ class Legends extends BaseController
         if (!$data['legend']) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Legend with ID $id not found");
         }
-        return view('legends/show', $data);
+        //return view('legends/show', $data);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Legend retrieved successfully',
+            'data' => $data['legend']
+        ], 200);
+        
     }
 
     public function getOrganizationLegends($organizationId)
