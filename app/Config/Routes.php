@@ -44,11 +44,11 @@ $routes->get('attendances', [\App\Controllers\Attendances::class, 'getByStudentA
 
 // $routes->get('categories', [\App\Controllers\Categories::class, 'index']);
 // $routes->get('categories/(:num)', [\App\Controllers\Categories::class, 'show']);
-$routes->get('categories/organization/(:num)', [\App\Controllers\Categories::class, 'getCategoriesByOrganization']);
+$routes->get('categories/(:num)/organization', [\App\Controllers\Categories::class, 'getCategoriesByOrganization']); // replaces /categories/organization/{id}|
 
-// $routes->get('event_importances', [\App\Controllers\EventImportances::class, 'index']);
-// $routes->get('event_importances/(:num)', [\App\Controllers\EventImportances::class, 'show']);
-$routes->get('event_importances/organization/(:num)', [App\Controllers\EventImportances::class, 'getEventImportancesByOrganization']);
+// $routes->get('event-importances', [\App\Controllers\EventImportances::class, 'index']);
+// $routes->get('event-importances/(:num)', [\App\Controllers\EventImportances::class, 'show']);
+$routes->get('event-importances/organization/(:num)', [App\Controllers\EventImportances::class, 'getEventImportancesByOrganization']);
 
 // $routes->get('events', [\App\Controllers\Events::class, 'index']);
 // $routes->get('events/(:num)', [\App\Controllers\Events::class, 'show']);
