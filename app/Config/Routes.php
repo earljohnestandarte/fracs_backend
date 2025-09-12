@@ -65,21 +65,22 @@ $routes->get('organization/(:num)/legends', [\App\Controllers\Legends::class, 'g
 // $routes->get('logs', [\App\Controllers\Logs::class, 'index']);
 // $routes->get('logs/(:num)', [\App\Controllers\Logs::class, 'show']);
 
-// $routes->get('notification_recipients', [\App\Controllers\NotificationRecipients::class, 'index']);
-// $routes->get('notification_recipients/(:num)', [\App\Controllers\NotificationRecipients::class, 'show']);
-
 // $routes->get('notifications', [\App\Controllers\Notifications::class, 'index']);
 // $routes->get('notifications/(:num)', [\App\Controllers\Notifications::class, 'show']);
+// $routes->get('notification-recipients', [\App\Controllers\NotificationRecipients::class, 'index']);
+// $routes->get('notification-recipients/(:num)', [\App\Controllers\NotificationRecipients::class, 'show']);
 
 // $routes->get('excuses', [\App\Controllers\EventExcuses::class, 'index']);
-$routes->get('excuses/organization/(:num)', [\App\Controllers\EventExcuses::class, 'getExcusesByOrganization']);
+$routes->get('organizations/(:num)/excuses', [\App\Controllers\EventExcuses::class, 'getExcusesByOrganization']); // replaces excuses/organization/(:num)
 $routes->get('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'getExcuseByStudentId']);
-$routes->get('excuses/download/(:any)', [\App\Controllers\EventExcuses::class, 'downloadFile']);
-$routes->get('excuses/view/(:any)', [\App\Controllers\EventExcuses::class, 'viewFile']);
-$routes->post('excuses/submit', [\App\Controllers\EventExcuses::class, 'submit']);
-$routes->put('excuses/update/(:num)', [\App\Controllers\EventExcuses::class, 'update']);
-$routes->put('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'updateStatus']);
+$routes->post('excuses', [\App\Controllers\EventExcuses::class, 'submit']); // replaces /excuses/submit
+$routes->put('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'update']); //replaces excuses/update/(:num)
+$routes->patch('excuses/(:num)/status', [\App\Controllers\EventExcuses::class, 'updateStatus']); // replaces excuses/(:num)
 $routes->delete('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'delete']);
+
+//file handling routes
+$routes->get('excuses/(:any)/file/download', [\App\Controllers\EventExcuses::class, 'downloadFile']);
+$routes->get('excuses/(:any)/file/view/', [\App\Controllers\EventExcuses::class, 'viewFile']);
 
 // $routes->get('organization/audiences', [\App\Controllers\Audiences::class, 'index']);
 // $routes->get('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'show']);
