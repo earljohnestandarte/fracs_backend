@@ -2,9 +2,10 @@
 
 namespace App\Controllers;
 use App\Models\RolesModel;
-
+use CodeIgniter\Api\ResponseTrait;
 class Roles extends BaseController
 {
+    use ResponseTrait;
     protected $rolesModel;
 
     public function __construct()
@@ -15,7 +16,13 @@ class Roles extends BaseController
     public function index()
     {
         $roles = $this->rolesModel->getRoles();
-        return $this->response->setJSON($roles);
+        //return $this->response->setJSON($roles);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Roles retrieved successfully',
+            'data' => $roles
+        ], 200);
+
     }
 
     public function show($id)
@@ -24,6 +31,12 @@ class Roles extends BaseController
         if (!$role) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Role with ID $id not found.");
         }
-        return $this->response->setJSON($role);
+        //return $this->response->setJSON($role);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Role retrieved successfully',
+            'data' => $role
+        ], 200);
+        
     }
 }
