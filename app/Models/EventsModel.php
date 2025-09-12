@@ -68,6 +68,33 @@ class EventsModel extends Model
         return $this->where('category_id', $categoryId)->findAll();
     }
 
+    public function deleteByOrg($eventId, $organizationId)
+    {
+        $event = $this->where('id', $eventId)
+                    ->where('organization_id', $organizationId)
+                    ->first();
+
+        if (!$event) {
+            log_message('debug', "Event not found: $eventId Org: $organizationId");
+            return false; 
+        }
+
+        try {
+            // Delete related attendances first
+            $this->db->table('attendances')->where('event_id', $eventId)->delete();
+            $this->db->table('event_excuses')->where('event_id', $eventId)->delete();
+
+            // Then delete the event
+            $result = $this->delete($eventId);
+            log_message('debug', "Delete result: " . var_export($result, true));
+            return $result;
+        } catch (\Throwable $e) {
+            log_message('error', 'DeleteByOrg exception: ' . $e->getMessage());
+            throw $e;
+        }
+    }
+
+
     public function getEventsByOrganization($organizationId)
     {
         return $this->select('
@@ -79,6 +106,7 @@ class EventsModel extends Model
                 events.end_date,
                 events.start_time,
                 events.end_time,
+                events.organization_id,
                 categories.category_name AS category,
                 users.email AS created_by,
                 organizations.organization_name AS organization,
@@ -126,5 +154,35 @@ class EventsModel extends Model
             throw $e; // rethrow to be caught by controller
         }
     }
+
+    public function updateEvent(int $eventId, array $eventData, array $audienceIds = []): bool
+    {
+        try {
+            $this->db->transStart();
+
+            $this->update($eventId, $eventData);
+
+            $this->db->table('event_audience')
+                ->where('event_id', $eventId)
+                ->delete();
+
+            if (!empty($audienceIds)) {
+                $rows = array_map(fn($audId) => [
+                    'event_id'    => $eventId,
+                    'audience_id' => (int) $audId,
+                ], $audienceIds);
+
+                $this->db->table('event_audience')->insertBatch($rows);
+            }
+
+            $this->db->transComplete();
+
+            return $this->db->transStatus(); // true if success, false if failed
+        } catch (\Throwable $e) {
+            log_message('error', 'Model updateEvent failed: {msg}', ['msg' => $e->getMessage()]);
+            throw $e;
+        }
+    }
+
 
 }

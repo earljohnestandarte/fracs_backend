@@ -13,7 +13,9 @@ $routes->get('/', 'Home::index');
 
 $routes->get('users', [Users::class, 'index']);
 $routes->get('users/(:num)', [Users::class, 'show']);
+$routes->get('users/search', [Users::class, 'searchUserInAnOrganization']);
 $routes->get('users/organization/(:num)', [Users::class, 'getUsersByOrganization']);
+$routes->get('users/(:num)/organization/(:num)', [Users::class, 'getUserInAnOrganization']);
 $routes->put('users/updateRole/(:num)', [Users::class, 'updateRole']);
 
 $routes->post('login', [Auth::class, 'login']);
@@ -25,6 +27,7 @@ $routes->get('organizations', [Organizations::class, 'index']);
 $routes->get('organizations/(:num)', [Organizations::class, 'show']);
 
 $routes->get('attendances', [\App\Controllers\Attendances::class, 'index']);
+$routes->post('attendances', [\App\Controllers\Attendances::class, 'add']);
 $routes->get('attendances/(:num)', [\App\Controllers\Attendances::class, 'show']);
 $routes->get('attendances/organization', [\App\Controllers\Attendances::class, 'getByStudentAndOrganization']);
 $routes->get('attendances/organization/(:num)', [\App\Controllers\Attendances::class, 'getAttendancesByOrganization']);
@@ -42,6 +45,8 @@ $routes->get('events', [\App\Controllers\Events::class, 'index']);
 $routes->get('events/(:num)', [\App\Controllers\Events::class, 'show']);
 $routes->get('events/organization/(:num)', [\App\Controllers\Events::class, 'getEventsByOrganization']);
 $routes->post('events/create', [\App\Controllers\Events::class, 'createEvent']); 
+$routes->put('events/(:num)', [\App\Controllers\Events::class, 'update']);
+$routes->delete('events/(:num)', [\App\Controllers\Events::class, 'delete']);
 
 $routes->get('legends', [\App\Controllers\Legends::class, 'index']);
 $routes->get('legends/(:num)', [\App\Controllers\Legends::class, 'show']);
@@ -61,7 +66,11 @@ $routes->post('excuses/submit', [\App\Controllers\EventExcuses::class, 'submit']
 $routes->get('excuses', [\App\Controllers\EventExcuses::class, 'index']);
 $routes->get('excuses/organization/(:num)', [\App\Controllers\EventExcuses::class, 'getExcusesByOrganization']);
 $routes->get('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'getExcuseByStudentId']);
-$routes->put('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'update']);
+$routes->get('excuses/download/(:any)', [\App\Controllers\EventExcuses::class, 'downloadFile']);
+$routes->get('excuses/view/(:any)', [\App\Controllers\EventExcuses::class, 'viewFile']);
+$routes->put('excuses/update/(:num)', [\App\Controllers\EventExcuses::class, 'update']);
+$routes->put('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'updateStatus']);
+$routes->delete('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'delete']);
 
 $routes->get('organization/audiences', [\App\Controllers\Audiences::class, 'index']);
 $routes->get('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'show']);

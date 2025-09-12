@@ -4,6 +4,8 @@ namespace App\Controllers;
 
 use App\Models\AttendancesModel;
 use CodeIgniter\API\ResponseTrait;
+use App\Models\EventsModel;
+use App\Models\LegendsModel;
 
 class Attendances extends BaseController
 {
@@ -28,6 +30,93 @@ class Attendances extends BaseController
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Attendance with ID $id not found.");
         }
         return $this->response->setJSON($attendance);
+    }
+
+    public function add()
+    {
+        $input = $this->request->getJSON(true);
+
+        $userId     = $input['userId'] ?? null;
+        $eventId    = $input['eventId'] ?? null;
+        $remarks    = $input['remarks'] ?? null;
+        $recordedBy = $input['recordedBy'] ?? null;
+
+        if (!$userId || !$eventId) {
+            return $this->respond([
+                'status'  => 400,
+                'error'   => true,
+                'message' => 'userId and eventId are required'
+            ], 400);
+        }
+
+        // Check if attendance already exists
+        if ($this->attendanceModel->exists($userId, $eventId)) {
+            // If exists but timeout is null, update timeout
+            $attendance = $this->attendanceModel->where('user_id', $userId)
+                                                ->where('event_id', $eventId)
+                                                ->first();
+
+            if (empty($attendance['timeout'])) {
+                $this->attendanceModel->recordTimeout($userId, $eventId);
+                return $this->respond([
+                    'status'  => 'success',
+                    'message' => 'Timeout recorded successfully',
+                    'attendance_id' => $attendance['id']
+                ]);
+            }
+
+            return $this->respond([
+                'status'  => 'info',
+                'message' => 'Attendance already marked with timeout',
+                'attendance_id' => $attendance['id']
+            ], 200);
+        }
+
+
+        // Get event details
+        $eventsModel = new EventsModel();
+        $eventData = $eventsModel->getEventById($eventId);
+        if (empty($eventData)) {
+            return $this->failNotFound("Event not found with ID: $eventId");
+        }
+        $event = $eventData[0]; // since getEventById returns array
+
+        // Get organization legends
+        $organizationId = $event['organization_id'] ?? 1;
+        $legendsModel = new LegendsModel();
+        $legends = $legendsModel->getOrganizationLegends($organizationId);
+
+        $legendMap = [];
+        foreach ($legends as $legend) {
+            $legendMap[strtolower($legend['name'])] = $legend['id'];
+        }
+
+        // Determine status (Late if 30+ min after start)
+        $currentTime = new \DateTime();
+        $eventStart   = new \DateTime($event['start_date'] . ' ' . $event['start_time']);
+        $minutesLate  = ($eventStart->diff($currentTime)->h * 60) + $eventStart->diff($currentTime)->i;
+
+        $statusId = ($minutesLate >= 30) ? $legendMap['late'] : $legendMap['present'];
+
+        // Insert attendance
+        $insertedId = $this->attendanceModel->insert([
+            'user_id'     => $userId,
+            'event_id'    => $eventId,
+            'status_id'   => $statusId,
+            'remarks'     => $remarks,
+            'recorded_by' => $recordedBy,
+            'timein'   => $currentTime->format('Y-m-d H:i:s'),
+        ]);
+
+        if (!$insertedId) {
+            return $this->fail('Failed to mark attendance', 500);
+        }
+
+        return $this->respond([
+            'status'        => 'success',
+            'message'       => 'Attendance marked successfully',
+            'attendance_id' => $insertedId
+        ]);
     }
 
     public function getByStudentAndOrganization()

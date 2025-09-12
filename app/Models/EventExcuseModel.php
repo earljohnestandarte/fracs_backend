@@ -66,6 +66,7 @@ class EventExcuseModel extends Model
     {
         return $this->update($excuseId, ['status' => $status]);
     }
+
     
     public function getExcuse($excuseId)
     {
@@ -96,7 +97,6 @@ class EventExcuseModel extends Model
         $attendanceData = [
             'user_id' => $excuse['user_id'],
             'event_id' => $excuse['event_id'],
-            'timestamp' => date('Y-m-d H:i:s'),
             'status_id' => $legend['id'],
             'remarks' => $excuse['reason'],
             'attachments' => $excuse['file_path'],
@@ -105,6 +105,13 @@ class EventExcuseModel extends Model
 
         return $db->table('attendances')->insert($attendanceData);
     }
+
+    // Delete an excuse by ID
+    public function deleteExcuse($excuseId)
+    {
+        return $this->delete($excuseId);
+    }
+
 
 
 }
