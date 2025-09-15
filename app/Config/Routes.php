@@ -22,9 +22,9 @@ $routes->post('auth/login', [Auth::class, 'login']);
 
 
 //User related routes || should modify frontend payload to send organizationId as query param  
-$routes->get('users', [Users::class, 'getUsersByOrganization']); //controller should be modified to accept query params(?organizationId={orgId}) || replaces /users/organization/{id}
-$routes->get('users/(:num)/organization', [Users::class, 'getUserInAnOrganization']); //controller should be modified to accept query params({userId}?organizationId={orgId) || replaces /users/{id}/organization/{id}
-$routes->get('users', [Users::class, 'searchUserInAnOrganization']); //controller should be modified to accept query params(search?query=..) || replaces /users/search
+$routes->get('users', [Users::class, 'getUsersByOrganization']); //controller should be modified to accept query params(?organizationId={orgId}) || replaces /users/organization/{id} status || done
+$routes->get('users/organization', [Users::class, 'getUserInAnOrganization']); //controller should be modified to accept query params({userId}?organizationId={orgId) || replaces /users/{id}/organization/{id} || done
+$routes->get('users/search', [Users::class, 'searchUserInAnOrganization']); //controller should be modified to accept query params(search?query=..) || replaces /users/search
 $routes->put('users/(:num)/role', [Users::class, 'updateRole']); 
 
 // $routes->get('roles', [Roles::class, 'index']);

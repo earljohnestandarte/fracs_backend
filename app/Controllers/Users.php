@@ -43,8 +43,19 @@ class Users extends BaseController
 
     }
 
-    public function getUsersByOrganization($organizationId)
+    public function getUsersByOrganization()
     {
+        $organizationId = $this->request->getGet('organizationId');
+
+        if(empty($organizationId)) {
+            //return $this->failValidationErrors("Organization ID is required");
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => "Organization ID is required"]
+            ], 400);
+
+        }
+
         $users = $this->userModel->getUsersByOrganization($organizationId);
 
         if(empty($users)) {
@@ -99,8 +110,22 @@ class Users extends BaseController
         }
     }
 
-    public function getUserInAnOrganization($userId, $organizationId)
+    public function getUserInAnOrganization()
     {
+        $userId = $this->request->getGet('userId');
+        $organizationId = $this->request->getGet('organizationId');
+
+        if (!$userId || !$organizationId) {
+            //return $this->failValidationErrors("Both 'userId' and 'organizationId' are required");
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => "Both 'userId' and 'organizationId' are required"]
+            ], 400);
+
+        }
+
+        // Call the model method to get the user in the organization
+    
         $user = $this->userModel->getUserInAnOrganization($userId, $organizationId);
 
         if(empty($user)) {
