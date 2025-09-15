@@ -360,7 +360,7 @@ class EventExcuses extends BaseController
         }
 
         // return $this->response->download($filePath, null);
-        return $this ->response([
+        return $this ->respond([
             'status' => 'success',
             'messages' => 'File download initiated'
         ], 200)->download($filePath, null);
