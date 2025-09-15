@@ -17,10 +17,6 @@ use App\Controllers\Auth;
 //public routes
 $routes->post('auth/login', [Auth::class, 'login']);
 
-// $routes->get('users', [Users::class, 'index']);
-// $routes->get('users/(:num)', [Users::class, 'show']);
-
- 
 $routes->get('users', [Users::class, 'index']); 
 $routes->get('users/(:num)', [Users::class, 'show']); 
 $routes->get('users/search', [Users::class, 'search']); 
