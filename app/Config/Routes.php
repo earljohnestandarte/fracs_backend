@@ -24,7 +24,7 @@ $routes->post('auth/login', [Auth::class, 'login']);
 //User related routes || should modify frontend payload to send organizationId as query param  
 $routes->get('users', [Users::class, 'getUsersByOrganization']); //controller should be modified to accept query params(?organizationId={orgId}) || replaces /users/organization/{id} status || done
 $routes->get('users/organization', [Users::class, 'getUserInAnOrganization']); //controller should be modified to accept query params({userId}?organizationId={orgId) || replaces /users/{id}/organization/{id} || done
-$routes->get('users/search', [Users::class, 'searchUserInAnOrganization']); //controller should be modified to accept query params(search?query=..) || replaces /users/search
+$routes->get('users/search', [Users::class, 'searchUserInAnOrganization']); //controller should be modified to accept query params(search?query=..) || replaces /users/search || done
 $routes->put('users/(:num)/role', [Users::class, 'updateRole']); 
 
 // $routes->get('roles', [Roles::class, 'index']);
@@ -38,14 +38,14 @@ $routes->put('users/(:num)/role', [Users::class, 'updateRole']);
 // $routes->get('attendances', [\App\Controllers\Attendances::class, 'index']);
 // $routes->get('attendances/(:num)', [\App\Controllers\Attendances::class, 'show']);
 $routes->post('attendances', [\App\Controllers\Attendances::class, 'add']);
-$routes->get('attendances', [\App\Controllers\Attendances::class, 'getAttendancesByOrganization']); //controller should be modified to accept query params(?organizationId={orgId}) || replaces /attendances/organization/{id}
-$routes->get('attendances', [\App\Controllers\Attendances::class, 'getAttendancesByEvent']); //controller should be modified to accept query params(?organizationId={orgId}&eventId={eventId}) || replaces /attendances/organization/{id}/event/{id}
-$routes->get('attendances', [\App\Controllers\Attendances::class, 'getByStudentAndOrganization']); ////controller should be modified to accept query params(?studentId={id}&organizationId={orgId}) || replaces /attendances/organization
+$routes->get('attendances', [\App\Controllers\Attendances::class, 'getAttendancesByOrganization']); //controller should be modified to accept query params(?organizationId={orgId}) || replaces /attendances/organization/{id} || done
+$routes->get('attendances', [\App\Controllers\Attendances::class, 'getAttendancesByEvent']); //controller should be modified to accept query params(?organizationId={orgId}&eventId={eventId}) || replaces /attendances/organization/{id}/event/{id} || done
+$routes->get('attendances', [\App\Controllers\Attendances::class, 'getByStudentAndOrganization']); ////controller should be modified to accept query params(?studentId={id}&organizationId={orgId}) || replaces /attendances/organization || done
 
 // Ryle: These routes should be modified to accept query params instead of url params 
 // $routes->get('categories', [\App\Controllers\Categories::class, 'index']);
 // $routes->get('categories/(:num)', [\App\Controllers\Categories::class, 'show']);
-$routes->get('categories/(:num)/organization', [\App\Controllers\Categories::class, 'getCategoriesByOrganization']); // replaces /categories/organization/{id}|
+$routes->get('categories/(:num)/organization', [\App\Controllers\Categories::class, 'getCategoriesByOrganization']); // replaces /categories/organization/{id}||
 
 // $routes->get('event-importances', [\App\Controllers\EventImportances::class, 'index']);
 // $routes->get('event-importances/(:num)', [\App\Controllers\EventImportances::class, 'show']);
@@ -61,7 +61,7 @@ $routes->delete('events/(:num)', [\App\Controllers\Events::class, 'delete']);
 // Ryle: These routes should be modified to accept query params instead of url params 
 // $routes->get('legends', [\App\Controllers\Legends::class, 'index']);
 // $routes->get('legends/(:num)', [\App\Controllers\Legends::class, 'show']);
-$routes->get('organization/(:num)/legends', [\App\Controllers\Legends::class, 'getOrganizationLegends']);
+$routes->get('organization/(:num)/legends', [\App\Controllers\Legends::class, 'getOrganizationLegends']); // done
 
 
 // $routes->get('logs', [\App\Controllers\Logs::class, 'index']);

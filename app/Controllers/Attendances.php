@@ -20,7 +20,12 @@ class Attendances extends BaseController
     public function index()
     {
         $attendances = $this->attendanceModel->findAll();
-        return $this->response->setJSON($attendances);
+        //return $this->response->setJSON($attendances);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Attendances retrieved successfully',
+            'data' => $attendances
+        ], 200);
     }
 
     public function show($id)
@@ -29,7 +34,12 @@ class Attendances extends BaseController
         if (!$attendance) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Attendance with ID $id not found.");
         }
-        return $this->response->setJSON($attendance);
+        //return $this->response->setJSON($attendance);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Attendance retrieved successfully',
+            'data' => $attendance
+        ], 200);
     }
 
     public function add()
@@ -77,7 +87,12 @@ class Attendances extends BaseController
         $eventsModel = new EventsModel();
         $eventData = $eventsModel->getEventById($eventId);
         if (empty($eventData)) {
-            return $this->failNotFound("Event not found with ID: $eventId");
+            //return $this->failNotFound("Event not found with ID: $eventId");
+            return $this->respond([
+                'status' => 'error',
+                'messages' => ['error' => "Event not found with ID: $eventId"]
+            ], 404);
+
         }
         $event = $eventData[0]; // since getEventById returns array
 
@@ -109,14 +124,25 @@ class Attendances extends BaseController
         ]);
 
         if (!$insertedId) {
-            return $this->fail('Failed to mark attendance', 500);
+            //return $this->fail('Failed to mark attendance', 500);
+            return $this->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Failed to mark attendance']
+            ], 500);
+
         }
 
+        // return $this->respond([
+        //     'status'        => 'success',
+        //     'message'       => 'Attendance marked successfully',
+        //     'attendance_id' => $insertedId
+        // ]);
         return $this->respond([
-            'status'        => 'success',
-            'message'       => 'Attendance marked successfully',
-            'attendance_id' => $insertedId
-        ]);
+            'status' => 'success',
+            'messages' => 'Attendance marked successfully',
+            'data' => ['attendance_id' => $insertedId]
+        ], 200);
+
     }
 
     public function getByStudentAndOrganization()
@@ -135,36 +161,81 @@ class Attendances extends BaseController
         $events  = $this->attendanceModel->getAttendanceWithEvents($studentId, $organizationId);
         $legends = $this->attendanceModel->getStatusLegends($organizationId);
 
+        // return $this->respond([
+        //     'events'  => $events,
+        //     'legends' => $legends
+        // ]);
         return $this->respond([
-            'events'  => $events,
-            'legends' => $legends
-        ]);
+            'status'  => 'success',
+            'message' => 'Data retrieved successfully',
+            'data'    => [
+                'events'  => $events,
+                'legends' => $legends
+            ]
+        ], 200);
+
     }
 
-    public function getAttendancesByOrganization($organizationId)
+    public function getAttendancesByOrganization()
     {
+        $organizationId = $this->request->getGet('organizationId');
+            if(!$organizationId){
+                return $this->respond([
+                    'status' => 'error',
+                    'messages' => ['error' => 'Organization ID is required']
+                ], 400);
+    
+
+            }
         error_log("THIS IS THE ORGANIZATION ID RECEIVED: $organizationId");
         $attendances = $this->attendanceModel->getAttendancesByOrganization($organizationId);
 
         if(empty($attendances)){
-            return $this->failNotFound("No attendances found for Organization ID: $organizationId");
+            //return $this->failNotFound("No attendances found for Organization ID: $organizationId");
+            return $this->respond([
+                'status' => 'error',
+                'messages' => ['error' => "No attendances found for Organization ID: $organizationId"]
+            ], 404);
+
         }
         
 
+        // return $this->respond([
+        //     'status' => 'success',
+        //     'message' => 'Attendances retrieved successfully',
+        //     'data' => $attendances,
+        // ]);
         return $this->respond([
             'status' => 'success',
-            'message' => 'Attendances retrieved successfully',
-            'data' => $attendances,
-        ]);
+            'messages' => 'Attendances retrieved successfully',
+            'data' => $attendances
+        ], 200);
+        
     }
 
-    public function getAttendancesByEvent($organizationId, $eventId)
-    {
+    public function getAttendancesByEvent()
+    {   
+        $organizationId = $this->request->getGet('organizationId');
+        $eventId = $this->request->getGet('eventId');
+
+        if(!$organizationId || !$eventId){
+            return $this->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Organization ID and Event ID are required']
+            ], 400);
+
+        }
+
         $data = $this->attendanceModel->getAttendancesByEvent($organizationId, $eventId);
-        return $this->respond($data);
+        
+        //return $this->respond($data);
+        return $this ->respond([
+            'status' => 'success',
+            'messages' => 'Attendances retrieved successfully',
+            'data' => $data
+        ], 200);
+
     }
-
-
     
 
 }

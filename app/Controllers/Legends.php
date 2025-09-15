@@ -46,10 +46,16 @@ class Legends extends BaseController
     {
         $legends = $this->legendsModel->getOrganizationLegends($organizationId);
 
-        return $this->respond([
+        // return $this->respond([
+        //     'status' => 'success',
+        //     'message' => 'Fetching of legends successful',
+        //     'data' => $legends
+        // ]);
+        return $this ->respond([
             'status' => 'success',
-            'message' => 'Fetching of legends successful',
+            'messages' => 'Legends retrieved successfully',
             'data' => $legends
-        ]);
+        ], 200);
+        
     }
 }   
