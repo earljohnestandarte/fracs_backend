@@ -21,9 +21,9 @@ $routes->post('auth/login', [Auth::class, 'login']);
 // $routes->get('users/(:num)', [Users::class, 'show']);
 
  
-$routes->get('users', [Users::class, 'getUsersByOrganization']); 
-$routes->get('users/(:num)/organization', [Users::class, 'getUserInAnOrganization']); 
-$routes->get('users', [Users::class, 'searchUserInAnOrganization']); 
+$routes->get('users', [Users::class, 'index']); 
+$routes->get('users/(:num)', [Users::class, 'show']); 
+$routes->get('users/search', [Users::class, 'search']); 
 $routes->put('users/(:num)/role', [Users::class, 'updateRole']); 
 
 // $routes->get('roles', [Roles::class, 'index']);
@@ -39,7 +39,7 @@ $routes->put('users/(:num)/role', [Users::class, 'updateRole']);
 $routes->post('attendances', [\App\Controllers\Attendances::class, 'add']);
 $routes->get('attendances/organization', [\App\Controllers\Attendances::class, 'getAttendancesByOrganization']); 
 $routes->get('attendances/event', [\App\Controllers\Attendances::class, 'getAttendancesByEvent']); 
-$routes->get('attendances/student', [\App\Controllers\Attendances::class, 'getByStudentAndOrganization']); 
+$routes->get('attendances/student', [\App\Controllers\Attendances::class, 'getByStudentAndOrganization']);
 
 // $routes->get('categories', [\App\Controllers\Categories::class, 'index']);
 // $routes->get('categories/(:num)', [\App\Controllers\Categories::class, 'show']);
