@@ -34,7 +34,7 @@ $routes->put('users/(:num)/role', [Users::class, 'updateRole']);
 // $routes->get('organizations', [Organizations::class, 'index']);
 // $routes->get('organizations/(:num)', [Organizations::class, 'show']);
 
-
+// Ryle: These routes should be modified to accept query params instead of url params 
 // $routes->get('attendances', [\App\Controllers\Attendances::class, 'index']);
 // $routes->get('attendances/(:num)', [\App\Controllers\Attendances::class, 'show']);
 $routes->post('attendances', [\App\Controllers\Attendances::class, 'add']);
@@ -42,6 +42,7 @@ $routes->get('attendances', [\App\Controllers\Attendances::class, 'getAttendance
 $routes->get('attendances', [\App\Controllers\Attendances::class, 'getAttendancesByEvent']); //controller should be modified to accept query params(?organizationId={orgId}&eventId={eventId}) || replaces /attendances/organization/{id}/event/{id}
 $routes->get('attendances', [\App\Controllers\Attendances::class, 'getByStudentAndOrganization']); ////controller should be modified to accept query params(?studentId={id}&organizationId={orgId}) || replaces /attendances/organization
 
+// Ryle: These routes should be modified to accept query params instead of url params 
 // $routes->get('categories', [\App\Controllers\Categories::class, 'index']);
 // $routes->get('categories/(:num)', [\App\Controllers\Categories::class, 'show']);
 $routes->get('categories/(:num)/organization', [\App\Controllers\Categories::class, 'getCategoriesByOrganization']); // replaces /categories/organization/{id}|
@@ -57,6 +58,7 @@ $routes->post('events/create', [\App\Controllers\Events::class, 'createEvent']);
 $routes->put('events/(:num)', [\App\Controllers\Events::class, 'update']);
 $routes->delete('events/(:num)', [\App\Controllers\Events::class, 'delete']);
 
+// Ryle: These routes should be modified to accept query params instead of url params 
 // $routes->get('legends', [\App\Controllers\Legends::class, 'index']);
 // $routes->get('legends/(:num)', [\App\Controllers\Legends::class, 'show']);
 $routes->get('organization/(:num)/legends', [\App\Controllers\Legends::class, 'getOrganizationLegends']);
@@ -78,10 +80,13 @@ $routes->put('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'update'])
 $routes->patch('excuses/(:num)/status', [\App\Controllers\EventExcuses::class, 'updateStatus']); // replaces excuses/(:num)
 $routes->delete('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'delete']);
 
+// Ryle: These routes should be modified to accept query params instead of url params 
 //file handling routes
 $routes->get('excuses/(:any)/file/download', [\App\Controllers\EventExcuses::class, 'downloadFile']);
 $routes->get('excuses/(:any)/file/view/', [\App\Controllers\EventExcuses::class, 'viewFile']);
 
+
+// Ryle: These routes should be modified to accept query params instead of url params 
 // $routes->get('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'index']); // replaces organization/audiences
 // $routes->get('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'show']); //organization/(:num)/audiences
 $routes->post('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'create']);
