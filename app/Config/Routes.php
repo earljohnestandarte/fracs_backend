@@ -20,9 +20,10 @@ $routes->post('auth/login', [Auth::class, 'login']);
 // $routes->get('users', [Users::class, 'index']);
 // $routes->get('users/(:num)', [Users::class, 'show']);
 
+ 
 $routes->get('users', [Users::class, 'getUsersByOrganization']); 
-$routes->get('users/organization', [Users::class, 'getUserInAnOrganization']); 
-$routes->get('users/search', [Users::class, 'searchUserInAnOrganization']); 
+$routes->get('users/(:num)/organization', [Users::class, 'getUserInAnOrganization']); 
+$routes->get('users', [Users::class, 'searchUserInAnOrganization']); 
 $routes->put('users/(:num)/role', [Users::class, 'updateRole']); 
 
 // $routes->get('roles', [Roles::class, 'index']);
@@ -31,6 +32,7 @@ $routes->put('users/(:num)/role', [Users::class, 'updateRole']);
 
 // $routes->get('organization', [Organizations::class, 'index']);
 // $routes->get('organization/(:num)', [Organizations::class, 'show']);
+
 
 // $routes->get('attendances', [\App\Controllers\Attendances::class, 'index']);
 // $routes->get('attendances/(:num)', [\App\Controllers\Attendances::class, 'show']);
@@ -45,12 +47,12 @@ $routes->get('categories/(:num)/organization', [\App\Controllers\Categories::cla
 
 // $routes->get('event-importances', [\App\Controllers\EventImportances::class, 'index']);
 // $routes->get('event-importances/(:num)', [\App\Controllers\EventImportances::class, 'show']);
-$routes->get('event-importances/organization/(:num)', [App\Controllers\EventImportances::class, 'getEventImportancesByOrganization']); 
+$routes->get('event-importances/organization/(:num)', [App\Controllers\EventImportances::class, 'getEventImportancesByOrganization']);
 
 // $routes->get('events', [\App\Controllers\Events::class, 'index']);
 // $routes->get('events/(:num)', [\App\Controllers\Events::class, 'show']);
 $routes->get('events/organization/(:num)', [\App\Controllers\Events::class, 'getEventsByOrganization']); 
-$routes->post('events/create', [\App\Controllers\Events::class, 'createEvent']); 
+$routes->post('events/create', [\App\Controllers\Events::class, 'createEvent']);
 $routes->put('events/(:num)', [\App\Controllers\Events::class, 'update']); 
 $routes->delete('events/(:num)', [\App\Controllers\Events::class, 'delete']); 
 
@@ -68,8 +70,8 @@ $routes->get('organization/(:num)/legends', [\App\Controllers\Legends::class, 'g
 // $routes->get('notification-recipients/(:num)', [\App\Controllers\NotificationRecipients::class, 'show']);
 
 // $routes->get('excuses', [\App\Controllers\EventExcuses::class, 'index']);
-$routes->get('organization/(:num)/excuses', [\App\Controllers\EventExcuses::class, 'getExcusesByOrganization']); 
-$routes->get('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'getExcuseByStudentId']); 
+$routes->get('organizations/(:num)/excuses', [\App\Controllers\EventExcuses::class, 'getExcusesByOrganization']); 
+$routes->get('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'getExcuseByStudentId']);
 $routes->post('excuses', [\App\Controllers\EventExcuses::class, 'submit']); 
 $routes->put('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'update']); 
 $routes->patch('excuses/(:num)/status', [\App\Controllers\EventExcuses::class, 'updateStatus']); 
@@ -79,9 +81,9 @@ $routes->delete('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'delete
 $routes->get('excuses/(:any)/file/download', [\App\Controllers\EventExcuses::class, 'downloadFile']);
 $routes->get('excuses/(:any)/file/view/', [\App\Controllers\EventExcuses::class, 'viewFile']);
 
- 
-// $routes->get('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'index']); 
-// $routes->get('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'show']); 
+
+// $routes->get('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'index']);
+// $routes->get('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'show']);
 $routes->post('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'create']); 
 $routes->put('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'update']);
-$routes->delete('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'delete']); 
+$routes->delete('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'delete']);
