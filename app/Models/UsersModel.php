@@ -94,7 +94,13 @@ class UsersModel extends Model
                 ->findAll();
     }
 
-
+    public function studentExistsInOrganization($studentId, $organizationId) 
+    {
+        return $this->where('id', $studentId)
+                    ->where('organization_id', $organizationId)
+                    ->where('role_id', 3) // Assuming role_id 3 corresponds to 'student'
+                    ->first() !== null;
+    }
 
     public function updateRole($userId, $roleId) 
     {

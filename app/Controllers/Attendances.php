@@ -6,15 +6,18 @@ use App\Models\AttendancesModel;
 use CodeIgniter\API\ResponseTrait;
 use App\Models\EventsModel;
 use App\Models\LegendsModel;
+use App\Models\UsersModel;
 
 class Attendances extends BaseController
 {
     protected $attendanceModel;
+    protected $userModel;
     use ResponseTrait;
 
     public function __construct()
     {
         $this->attendanceModel = new AttendancesModel();
+        $this->userModel = new UsersModel();
     }
 
     public function index()
@@ -156,6 +159,15 @@ class Attendances extends BaseController
                 'error' => true,
                 'messages' => ['studentId and organizationId are required']
             ], 400);
+        }
+
+        $studentExists = $this->userModel->studentExistsInOrganization($studentId, $organizationId);
+
+        if (!$studentExists) {
+            return $this->respond([
+                'status' => 'error',
+                'messages' => ['error' => "Student with ID $studentId does not exist in Organization ID $organizationId"]
+            ], 404);
         }
 
         $events  = $this->attendanceModel->getAttendanceWithEvents($studentId, $organizationId);
