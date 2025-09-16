@@ -13,7 +13,7 @@ class EventsModel extends Model
         'organization_id', 'importance_id'
     ];
 
-    public function getEvents()
+    public function findEvents()
     {
         return $this->select('
                 events.id,
@@ -38,7 +38,7 @@ class EventsModel extends Model
     }
 
 
-    public function findById($id)
+    public function findEventById($id)
     {
         return $this->select('
                 events.id,
@@ -68,7 +68,7 @@ class EventsModel extends Model
         return $this->where('category_id', $categoryId)->findAll();
     }
 
-    public function deleteByOrg($eventId, $organizationId)
+    public function deleteEventByOrganizationId($eventId, $organizationId)
     {
         $event = $this->where('id', $eventId)
                     ->where('organization_id', $organizationId)
@@ -95,7 +95,7 @@ class EventsModel extends Model
     }
 
 
-    public function getEventsByOrganization($organizationId)
+    public function findEventsByOrganizationId($organizationId)
     {
         return $this->select('
                 events.id,
@@ -125,7 +125,7 @@ class EventsModel extends Model
             ->findAll();
     }
 
-    public function createEventWithAudiences(array $eventData, array $audienceIds = []): ?int
+    public function insertEventWithAudiences(array $eventData, array $audienceIds = []): ?int
     {
         try {
             $this->db->transStart(); 
@@ -155,7 +155,7 @@ class EventsModel extends Model
         }
     }
 
-    public function updateEvent(int $eventId, array $eventData, array $audienceIds = []): bool
+    public function updateEventWithAudiences(int $eventId, array $eventData, array $audienceIds = []): bool
     {
         try {
             $this->db->transStart();

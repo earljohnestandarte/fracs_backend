@@ -18,7 +18,7 @@ class Events extends BaseController
 
     public function index()
     {
-        $data['events'] = $this->eventsModel->getEvents();
+        $data['events'] = $this->eventsModel->findEvents();
         //return $this->response->setJSON($data['events']);
         return $this ->respond([
             'status' => 'success',
@@ -30,7 +30,7 @@ class Events extends BaseController
 
     public function show($id)
     {
-        $data['event'] = $this->eventsModel->getEventById($id);
+        $data['event'] = $this->eventsModel->findEventById($id);
         if (!$data['event']) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Event with ID $id not found");
         }
@@ -45,7 +45,7 @@ class Events extends BaseController
 
     public function indexByOrganization($organizationId)
     {
-        $data['events'] = $this->eventsModel->getEventsByOrganization($organizationId);
+        $data['events'] = $this->eventsModel->findEventsByOrganizationId($organizationId);
         if (empty($data['events'])) {
             //return $this->response->setStatusCode(404)->setJSON(['error' => "No events found for organization ID $organizationId"]);
             return $this ->respond([
@@ -78,7 +78,7 @@ class Events extends BaseController
         }
 
         try {
-            $deleted = $this->eventsModel->deleteByOrg($id, $organizationId);
+            $deleted = $this->eventsModel->deleteEventByOrganizationId($id, $organizationId);
         } catch (\Exception $e) {
             log_message('error', 'Delete exception: ' . $e->getMessage());
             // return $this->response->setStatusCode(500)
@@ -156,7 +156,7 @@ class Events extends BaseController
         log_message('debug', 'Received audience IDs: {aud}', ['aud' => json_encode($audienceIds)]);
 
         try {
-            $eventId = $this->eventsModel->createEventWithAudiences($eventData, $audienceIds);
+            $eventId = $this->eventsModel->insertEventWithAudiences($eventData, $audienceIds);
 
             if ($eventId) {
                 // return $this->response->setJSON([
@@ -235,7 +235,7 @@ class Events extends BaseController
         $audienceIds = !empty($payload['audience']) ? array_map('intval', $payload['audience']) : [];
 
         try {
-            $updated = $this->eventsModel->updateEvent($eventId, $eventData, $audienceIds);
+            $updated = $this->eventsModel->updateEventWithAudiences($eventId, $eventData, $audienceIds);
 
             if ($updated) {
                 // return $this->response->setJSON([
