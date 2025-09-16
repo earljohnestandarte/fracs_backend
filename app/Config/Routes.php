@@ -26,8 +26,8 @@ $routes->put('users/(:num)/role', [Users::class, 'updateRole']);
 // $routes->get('roles/(:num)', [Roles::class, 'show']);
 
 
-// $routes->get('organization', [Organizations::class, 'index']);
-// $routes->get('organization/(:num)', [Organizations::class, 'show']);
+// $routes->get('organization', [Organization::class, 'index']);
+// $routes->get('organization/(:num)', [Organization::class, 'show']);
 
 
 // $routes->get('attendances', [\App\Controllers\Attendances::class, 'index']);
@@ -66,7 +66,7 @@ $routes->get('organization/(:num)/legends', [\App\Controllers\Legends::class, 'i
 // $routes->get('notification-recipients/(:num)', [\App\Controllers\NotificationRecipients::class, 'show']);
 
 // $routes->get('excuses', [\App\Controllers\EventExcuses::class, 'index']);
-$routes->get('organizations/(:num)/excuses', [\App\Controllers\EventExcuses::class, 'indexByOrganization']); 
+$routes->get('organization/(:num)/excuses', [\App\Controllers\EventExcuses::class, 'indexByOrganization']); 
 $routes->get('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'show']);
 $routes->post('excuses', [\App\Controllers\EventExcuses::class, 'store']); 
 $routes->put('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'update']); 
@@ -79,7 +79,7 @@ $routes->get('excuses/(:any)/file/download', [\App\Controllers\EventExcuses::cla
 $routes->get('excuses/(:any)/file/view/', [\App\Controllers\EventExcuses::class, 'view']);
 
 
-// $routes->get('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'index']);
+$routes->get('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'index']);
 // $routes->get('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'show']);
 $routes->post('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'store']); 
 $routes->put('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'update']);
