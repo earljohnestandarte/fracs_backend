@@ -41,7 +41,7 @@ class Categories extends BaseController
         ], 200);
     }
 
-    public function getCategoriesByOrganization($organizationId)
+    public function indexByOrganization($organizationId)
     {
         $categories = $this->categoriesModel->getCategoriesByOrganization($organizationId);
 

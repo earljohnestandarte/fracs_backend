@@ -39,7 +39,7 @@ $routes->get('attendances/student', [\App\Controllers\Attendances::class, 'index
 
 // $routes->get('categories', [\App\Controllers\Categories::class, 'index']);
 // $routes->get('categories/(:num)', [\App\Controllers\Categories::class, 'show']);
-$routes->get('categories/(:num)/organization', [\App\Controllers\Categories::class, 'getCategoriesByOrganization']); 
+$routes->get('categories/(:num)/organization', [\App\Controllers\Categories::class, 'indexByOrganization']); 
 
 // $routes->get('event-importances', [\App\Controllers\EventImportances::class, 'index']);
 // $routes->get('event-importances/(:num)', [\App\Controllers\EventImportances::class, 'show']);
