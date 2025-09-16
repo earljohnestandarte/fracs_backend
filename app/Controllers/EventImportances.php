@@ -19,7 +19,7 @@ class EventImportances extends BaseController
 
     public function index()
     {
-        $data['event_importances'] = $this->eventImportancesModel->getEventImportances();
+        $data['event_importances'] = $this->eventImportancesModel->findEventImportances();
         //return $this->response->setJSON($data['event_importances']);
         return $this ->respond([
             'status' => 'success',
@@ -31,7 +31,7 @@ class EventImportances extends BaseController
 
     public function show($id)
     {
-        $data['event_importance'] = $this->eventImportancesModel->getEventImportanceById($id);
+        $data['event_importance'] = $this->eventImportancesModel->findEventImportanceById($id);
         if (!$data['event_importance']) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Event Importance with ID $id not found");
         }
@@ -46,7 +46,7 @@ class EventImportances extends BaseController
 
     public function indexByOrganization($organizationId)
     {
-        $event_importances = $this->eventImportancesModel->getEventImportancesByOrganization($organizationId);
+        $event_importances = $this->eventImportancesModel->findEventImportancesByOrganization($organizationId);
 
         if(empty($event_importances)){
             //return $this->failNotFound("No importances found for Organization ID $organizationId");

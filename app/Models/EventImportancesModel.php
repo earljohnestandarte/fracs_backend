@@ -8,17 +8,17 @@ class EventImportancesModel extends Model
 {
     protected $table = 'event_importances';
 
-    public function getEventImportances()
+    public function findEventImportances()
     {
         return $this->findAll();
     }
 
-    public function getEventImportanceById($id)
+    public function findEventImportanceById($id)
     {
         return $this->where('id', $id)->first();
     }
 
-    public function getEventImportancesByOrganization($organizationId){
+    public function findEventImportancesByOrganization($organizationId){
         return $this->where('organization_id', $organizationId)->findAll();
     }
 }
