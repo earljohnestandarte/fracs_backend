@@ -43,7 +43,7 @@ $routes->get('categories/(:num)/organization', [\App\Controllers\Categories::cla
 
 // $routes->get('event-importances', [\App\Controllers\EventImportances::class, 'index']);
 // $routes->get('event-importances/(:num)', [\App\Controllers\EventImportances::class, 'show']);
-$routes->get('event-importances/organization/(:num)', [App\Controllers\EventImportances::class, 'getEventImportancesByOrganization']);
+$routes->get('event-importances/organization/(:num)', [App\Controllers\EventImportances::class, 'indexByOrganization']);
 
 // $routes->get('events', [\App\Controllers\Events::class, 'index']);
 // $routes->get('events/(:num)', [\App\Controllers\Events::class, 'show']);

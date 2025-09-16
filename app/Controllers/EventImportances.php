@@ -44,7 +44,7 @@ class EventImportances extends BaseController
 
     }
 
-    public function getEventImportancesByOrganization($organizationId)
+    public function indexByOrganization($organizationId)
     {
         $event_importances = $this->eventImportancesModel->getEventImportancesByOrganization($organizationId);
 
