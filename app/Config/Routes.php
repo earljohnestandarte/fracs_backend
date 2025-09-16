@@ -32,10 +32,10 @@ $routes->put('users/(:num)/role', [Users::class, 'updateRole']);
 
 // $routes->get('attendances', [\App\Controllers\Attendances::class, 'index']);
 // $routes->get('attendances/(:num)', [\App\Controllers\Attendances::class, 'show']);
-$routes->post('attendances', [\App\Controllers\Attendances::class, 'add']);
-$routes->get('attendances/organization', [\App\Controllers\Attendances::class, 'getAttendancesByOrganization']); 
-$routes->get('attendances/event', [\App\Controllers\Attendances::class, 'getAttendancesByEvent']); 
-$routes->get('attendances/student', [\App\Controllers\Attendances::class, 'getByStudentAndOrganization']);
+$routes->post('attendances', [\App\Controllers\Attendances::class, 'store']);
+$routes->get('attendances/organization', [\App\Controllers\Attendances::class, 'indexByOrganization']); 
+$routes->get('attendances/event', [\App\Controllers\Attendances::class, 'indexByEvent']); 
+$routes->get('attendances/student', [\App\Controllers\Attendances::class, 'indexByStudent']);
 
 // $routes->get('categories', [\App\Controllers\Categories::class, 'index']);
 // $routes->get('categories/(:num)', [\App\Controllers\Categories::class, 'show']);

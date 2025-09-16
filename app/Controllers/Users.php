@@ -19,12 +19,19 @@ class Users extends BaseController
     // GET /users
     public function index()
     {
+        //this should be later replaced with JWT decoded data
         $organizationId = $this->request->getGet('organizationId');
+        $roleId = $this->request->getGet('roleId');
 
-        if ($organizationId) {
+        if ($organizationId && ($roleId == 2 || $roleId == 3 || $roleId == 4)) {
             $users = $this->userModel->getUsersByOrganization($organizationId);
-        } else {
+        } else if ($roleId == 5) {
             $users = $this->userModel->findAll();
+        } else {
+            return $this->respond([
+                'status' => 'error',
+                'message' => 'You do not have permission to view users.',
+            ], 400);
         }
 
         return $this->respond([

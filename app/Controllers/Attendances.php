@@ -45,7 +45,7 @@ class Attendances extends BaseController
         ], 200);
     }
 
-    public function add()
+    public function store()
     {
         $input = $this->request->getJSON(true);
 
@@ -148,7 +148,7 @@ class Attendances extends BaseController
 
     }
 
-    public function getByStudentAndOrganization()
+    public function indexByStudent()
     {
         $studentId = $this->request->getGet('studentId');
         $organizationId = $this->request->getGet('organizationId');
@@ -188,7 +188,7 @@ class Attendances extends BaseController
 
     }
 
-    public function getAttendancesByOrganization()
+    public function indexByOrganization()
     {
         $organizationId = $this->request->getGet('organizationId');
             if(!$organizationId){
@@ -225,7 +225,7 @@ class Attendances extends BaseController
         
     }
 
-    public function getAttendancesByEvent()
+    public function indexByEvent()
     {   
         $organizationId = $this->request->getGet('organizationId');
         $eventId = $this->request->getGet('eventId');
