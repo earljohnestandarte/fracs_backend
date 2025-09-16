@@ -17,7 +17,7 @@ class CategoriesModel extends Model
         return $this->where('id', $id)->first();
     }
 
-    public function getCategoriesByOrganization($organizationId)
+    public function findCategoriesByOrganizationId($organizationId)
     {
         return $this->where('organization_id', $organizationId)->findAll();
     }

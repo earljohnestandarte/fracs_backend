@@ -43,7 +43,7 @@ class Categories extends BaseController
 
     public function indexByOrganization($organizationId)
     {
-        $categories = $this->categoriesModel->getCategoriesByOrganization($organizationId);
+        $categories = $this->categoriesModel->findCategoriesByOrganizationId($organizationId);
 
         if (empty($categories)) {
             //return $this->failNotFound("No categories found for Organization ID $organizationId");
