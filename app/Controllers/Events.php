@@ -43,7 +43,7 @@ class Events extends BaseController
 
     }
 
-    public function getEventsByOrganization($organizationId)
+    public function indexByOrganization($organizationId)
     {
         $data['events'] = $this->eventsModel->getEventsByOrganization($organizationId);
         if (empty($data['events'])) {
@@ -108,7 +108,7 @@ class Events extends BaseController
         }
     }
 
-    public function createEvent()
+    public function store()
     {
         $payload = $this->request->getJSON(true) ?: $this->request->getPost();
 

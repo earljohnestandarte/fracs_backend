@@ -47,8 +47,8 @@ $routes->get('event-importances/organization/(:num)', [App\Controllers\EventImpo
 
 // $routes->get('events', [\App\Controllers\Events::class, 'index']);
 // $routes->get('events/(:num)', [\App\Controllers\Events::class, 'show']);
-$routes->get('events/organization/(:num)', [\App\Controllers\Events::class, 'getEventsByOrganization']); 
-$routes->post('events/create', [\App\Controllers\Events::class, 'createEvent']);
+$routes->get('events/organization/(:num)', [\App\Controllers\Events::class, 'indexByOrganization']); 
+$routes->post('events/create', [\App\Controllers\Events::class, 'store']);
 $routes->put('events/(:num)', [\App\Controllers\Events::class, 'update']); 
 $routes->delete('events/(:num)', [\App\Controllers\Events::class, 'delete']); 
 
