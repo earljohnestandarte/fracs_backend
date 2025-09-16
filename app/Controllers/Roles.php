@@ -15,7 +15,7 @@ class Roles extends BaseController
 
     public function index()
     {
-        $roles = $this->rolesModel->getRoles();
+        $roles = $this->rolesModel->findRoles();
         //return $this->response->setJSON($roles);
         return $this ->respond([
             'status' => 'success',
@@ -27,7 +27,7 @@ class Roles extends BaseController
 
     public function show($id)
     {
-        $role = $this->rolesModel->getRoleById($id);
+        $role = $this->rolesModel->findRoleById($id);
         if (!$role) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Role with ID $id not found.");
         }

@@ -8,12 +8,12 @@ class RolesModel extends Model
 {
     protected $table = 'roles';
 
-    public function getRoles()
+    public function findRoles()
     {
         return $this->findAll();
     }
 
-    public function getRoleById($id)
+    public function findRoleById($id)
     {
         return $this->where('id', $id)->first();
     }

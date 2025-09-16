@@ -8,13 +8,13 @@ class OrganizationsModel extends Model
 {
     protected $table = 'organizations';
 
-    public function getOrganizations()
+    public function findOrganizations()
     {
         return $this->select('id, organization_name, description')
                     ->findAll();
     }
     
-    public function getOrganizationById($id)
+    public function findOrganizationById($id)
     {
         return $this->where('id', $id)
                     ->first();
