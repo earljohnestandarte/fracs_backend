@@ -74,12 +74,13 @@ $routes->patch('excuses/(:num)/status', [\App\Controllers\EventExcuses::class, '
 $routes->delete('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'destroy']); 
 
 //file handling routes
-$routes->get('excuses/(:any)/file/download', [\App\Controllers\EventExcuses::class, 'downloadFile']);
-$routes->get('excuses/(:any)/file/view/', [\App\Controllers\EventExcuses::class, 'viewFile']);
+// $routes->get('excuses/(:num)/files', [\App\Controllers\EventExcuses::class, 'show']);
+$routes->get('excuses/(:any)/file/download', [\App\Controllers\EventExcuses::class, 'download']);
+$routes->get('excuses/(:any)/file/view/', [\App\Controllers\EventExcuses::class, 'view']);
 
 
 // $routes->get('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'index']);
 // $routes->get('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'show']);
-$routes->post('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'create']); 
+$routes->post('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'store']); 
 $routes->put('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'update']);
-$routes->delete('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'delete']);
+$routes->delete('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'destroy']);

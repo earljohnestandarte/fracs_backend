@@ -54,7 +54,7 @@ class Audiences extends BaseController
         ], 200);
     }
 
-    public function create($organizationId)
+    public function store($organizationId)
     {
         if(!$organizationId){
             //return $this->response->setStatusCode(400)->setJSON(['error' => 'Organization ID is required']);
@@ -115,7 +115,7 @@ class Audiences extends BaseController
         }
     }
 
-    public function delete($organizationId, $audienceId)
+    public function destroy($organizationId, $audienceId)
     {
         if(!$organizationId || !$audienceId){
             //return $this->response->setStatusCode(400)->setJSON(['error' => 'Organization ID and Audience ID are required']);

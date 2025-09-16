@@ -317,7 +317,7 @@ class EventExcuses extends BaseController
     }
 
     // Download excuse file
-    public function downloadFile($excuseId)
+    public function download($excuseId)
     {
         $excuse = $this->excusesModel->getExcuse($excuseId);
 
@@ -368,7 +368,7 @@ class EventExcuses extends BaseController
     }
 
     
-    public function viewFile($excuseId)
+    public function view($excuseId)
     {
         $excuse = $this->excusesModel->getExcuse($excuseId);
 
