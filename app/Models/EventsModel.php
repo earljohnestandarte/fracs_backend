@@ -38,7 +38,7 @@ class EventsModel extends Model
     }
 
 
-    public function getEventById($id)
+    public function findById($id)
     {
         return $this->select('
                 events.id,

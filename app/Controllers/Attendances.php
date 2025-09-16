@@ -12,12 +12,14 @@ class Attendances extends BaseController
 {
     protected $attendanceModel;
     protected $userModel;
+    protected $eventsModel;
     use ResponseTrait;
 
     public function __construct()
     {
         $this->attendanceModel = new AttendancesModel();
         $this->userModel = new UsersModel();
+        $this->eventsModel = new EventsModel();
     }
 
     public function index()
@@ -70,7 +72,7 @@ class Attendances extends BaseController
                                                 ->first();
 
             if (empty($attendance['timeout'])) {
-                $this->attendanceModel->recordTimeout($userId, $eventId);
+                $this->attendanceModel->markTimeout($userId, $eventId);
                 return $this->respond([
                     'status'  => 'success',
                     'message' => 'Timeout recorded successfully',
@@ -87,8 +89,8 @@ class Attendances extends BaseController
 
 
         // Get event details
-        $eventsModel = new EventsModel();
-        $eventData = $eventsModel->getEventById($eventId);
+
+        $eventData = $this->eventsModel->findById($eventId);
         if (empty($eventData)) {
             //return $this->failNotFound("Event not found with ID: $eventId");
             return $this->respond([
@@ -161,7 +163,7 @@ class Attendances extends BaseController
             ], 400);
         }
 
-        $studentExists = $this->userModel->studentExistsInOrganization($studentId, $organizationId);
+        $studentExists = $this->userModel->existsInOrganization($studentId, $organizationId);
 
         if (!$studentExists) {
             return $this->respond([
@@ -170,8 +172,8 @@ class Attendances extends BaseController
             ], 404);
         }
 
-        $events  = $this->attendanceModel->getAttendanceWithEvents($studentId, $organizationId);
-        $legends = $this->attendanceModel->getStatusLegends($organizationId);
+        $events  = $this->attendanceModel->findWithEventsByStudent($studentId, $organizationId);
+        $legends = $this->attendanceModel->findStatusLegendsByOrganization($organizationId);
 
         // return $this->respond([
         //     'events'  => $events,
@@ -200,7 +202,7 @@ class Attendances extends BaseController
 
             }
         error_log("THIS IS THE ORGANIZATION ID RECEIVED: $organizationId");
-        $attendances = $this->attendanceModel->getAttendancesByOrganization($organizationId);
+        $attendances = $this->attendanceModel->findByOrganization($organizationId);
 
         if(empty($attendances)){
             //return $this->failNotFound("No attendances found for Organization ID: $organizationId");
@@ -238,7 +240,7 @@ class Attendances extends BaseController
 
         }
 
-        $data = $this->attendanceModel->getAttendancesByEvent($organizationId, $eventId);
+        $data = $this->attendanceModel->findByEvent($organizationId, $eventId);
         
         //return $this->respond($data);
         return $this ->respond([

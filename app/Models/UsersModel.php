@@ -94,7 +94,7 @@ class UsersModel extends Model
                 ->findAll();
     }
 
-    public function studentExistsInOrganization($studentId, $organizationId) 
+    public function existsInOrganization($studentId, $organizationId)
     {
         return $this->where('id', $studentId)
                     ->where('organization_id', $organizationId)

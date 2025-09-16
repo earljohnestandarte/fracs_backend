@@ -37,7 +37,7 @@ class AttendancesModel extends Model
                     ->countAllResults() > 0;
     }
 
-    public function recordTimeout($userId, $eventId)
+    public function markTimeout($userId, $eventId)
     {
         // Get the existing attendance record
         $attendance = $this->where('user_id', $userId)
@@ -55,7 +55,7 @@ class AttendancesModel extends Model
     }
 
 
-    public function getAttendanceWithEvents($studentId, $organizationId)
+    public function findWithEventsByStudent($studentId, $organizationId)
     {
         return $this->db->table('events e')
             ->select('
@@ -79,7 +79,7 @@ class AttendancesModel extends Model
     }
 
 
-    public function getStatusLegends($organizationId)
+    public function findStatusLegendsByOrganization($organizationId)
     {
         return $this->db->table('legends')
             ->select('id, name, value')
@@ -88,7 +88,7 @@ class AttendancesModel extends Model
             ->getResultArray();
     }
 
-    public function getAttendancesByOrganization($organizationId)
+    public function findByOrganization($organizationId)
     {
         return $this->db->table('events e')
             ->select("
@@ -114,7 +114,7 @@ class AttendancesModel extends Model
             ->getResultArray();
     }
   
-    public function getAttendancesByEvent($organizationId, $eventId)
+    public function findByEvent($organizationId, $eventId)
     {
         // Get legends for this organization
         $legends = $this->db->table('legends')
