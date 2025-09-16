@@ -18,7 +18,7 @@ class Legends extends BaseController
 
     public function index()
     {
-        $data['legends'] = $this->legendsModel->getLegends();
+        $data['legends'] = $this->legendsModel->findLegends();
         //return view('legends/index', $data);
         return $this ->respond([
             'status' => 'success',
@@ -29,7 +29,7 @@ class Legends extends BaseController
 
     public function show($id)
     {
-        $data['legend'] = $this->legendsModel->getLegendById($id);
+        $data['legend'] = $this->legendsModel->findLegendById($id);
         if (!$data['legend']) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Legend with ID $id not found");
         }
@@ -44,7 +44,7 @@ class Legends extends BaseController
 
     public function indexByOrganization($organizationId)
     {
-        $legends = $this->legendsModel->getOrganizationLegends($organizationId);
+        $legends = $this->legendsModel->findOrganizationLegends($organizationId);
 
         // return $this->respond([
         //     'status' => 'success',

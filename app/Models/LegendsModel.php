@@ -7,17 +7,17 @@ class LegendsModel extends Model
 {
     protected $table = 'legends';
 
-    public function getLegends()
+    public function findLegends()
     {
         return $this->findAll();
     }
 
-    public function getLegendById($id)
+    public function findLegendById($id)
     {
         return $this->where('id', $id)->first();
     }
 
-    public function getOrganizationLegends($organizationId)
+    public function findOrganizationLegends($organizationId)
     {
         return $this->where('organization_id', $organizationId)
             ->findAll();
