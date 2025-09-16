@@ -8,17 +8,17 @@ class AudienceModel extends Model
 {
     protected $table = 'audience';
 
-    public function getAllAudiences()
+    public function findAllAudiences() 
     {
         return $this->findAll();
     }
 
-    public function getAudienceByOrganizationId($organizationId)
+    public function findAudiencesByOrganizationId($organizationId)
     {
         return $this->where('organization_id', $organizationId)->findAll();
     }
 
-    public function createAudiencePerDepartment($data)
+    public function createAudience($data) 
     {
         if (isset($data['target']) && isset($data['type']) && isset($data['organization_id'])) {
             return $this->insert($data);
@@ -26,7 +26,7 @@ class AudienceModel extends Model
         return false; // or throw an exception
     }
 
-    public function updateAudiencePerOrganization($audienceId, $data)
+    public function updateAudience($audienceId, $data)
     {
         if ($this->find($audienceId)) {
             return $this->update($audienceId, $data);
@@ -34,7 +34,7 @@ class AudienceModel extends Model
         return false; // or throw an exception
     }
 
-    public function deleteAudiencePerOrganization($audienceId)
+    public function deleteAudience($audienceId)
     {
         if ($this->find($audienceId)) {
             return $this->delete($audienceId);

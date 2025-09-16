@@ -16,7 +16,7 @@ class Audiences extends BaseController
     }
     public function index()
     {
-        $data['audiences'] = $this->audienceModel->getAllAudiences();
+        $data['audiences'] = $this->audienceModel->findAllAudiences() ;
         //return $this->response->setJSON($data['audiences']);
         return $this ->respond([
             'status' => 'success',
@@ -36,7 +36,7 @@ class Audiences extends BaseController
             ], 400); 
         }
 
-        $data['audiences'] = $this->audienceModel->getAudienceByOrganizationId($organizationId);
+        $data['audiences'] = $this->audienceModel->findAudiencesByOrganizationId($organizationId);
 
         if (empty($data['audiences'])) {
             //return $this->response->setStatusCode(404)->setJSON(['error' => "No audiences found for organization ID $organizationId"]);
@@ -74,7 +74,7 @@ class Audiences extends BaseController
             'organization_id' => $organizationId,
         ];
 
-        $this->audienceModel->createAudiencePerDepartment($data);
+        $this->audienceModel->createAudience($data);
     }
 
     public function update($organizationId, $audienceId)
@@ -97,7 +97,7 @@ class Audiences extends BaseController
             'organization_id' => $organizationId,
         ];
 
-        if ($this->audienceModel->updateAudiencePerOrganization($audienceId, $data)) {
+        if ($this->audienceModel->updateAudience($audienceId, $data)) {
             //return $this->response->setJSON(['status' => 'success', 'message' => 'Audience updated successfully']);
             return $this ->respond([
                 'status' => 'success',
@@ -127,7 +127,7 @@ class Audiences extends BaseController
             
         }
 
-        if ($this->audienceModel->deleteAudiencePerOrganization($audienceId)) {
+        if ($this->audienceModel->deleteAudience($audienceId)) {
             //return $this->response->setJSON(['status' => 'success', 'message' => 'Audience deleted successfully']);
             return $this ->respond([
                 'status' => 'success',
