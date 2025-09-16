@@ -9,18 +9,18 @@ class EventExcuseModel extends Model
     protected $table = 'event_excuses';
     protected $allowedFields = ['event_id', 'user_id', 'title', 'reason', 'file_path','status', 'created_at', 'timestamp', 'status_id', 'remarks', 'attachments', 'recorded_by'];
 
-    public function getAllExcuses()
+    public function findAllExcuses()
     {
         return $this->orderBy('created_at', 'DESC')->findAll();
     }
 
-    public function saveExcuse($data)
+    public function insertExcuse($data)
     {
         $this->insert($data);
         return $this->insertID();
     }
 
-    public function getExcusesByOrganizationId($organizationId)
+    public function findExcusesByOrganizationId($organizationId)
     {
         return $this->select('
                 event_excuses.id,
@@ -42,7 +42,7 @@ class EventExcuseModel extends Model
     }
 
 
-    public function getExcuseByStudentId($studentId)
+    public function findExcusesByStudentId($studentId)
     {
         return $this->select('
                 event_excuses.id,
@@ -62,13 +62,13 @@ class EventExcuseModel extends Model
             ->findAll();
     }
 
-    public function updateStatus($excuseId, $status)
+    public function updateExcuseStatus($excuseId, $status)
     {
         return $this->update($excuseId, ['status' => $status]);
     }
 
     
-    public function getExcuse($excuseId)
+    public function findExcuseById($excuseId)
     {
         return $this->db->table('event_excuses ee')
             ->select('ee.*, u.email, e.title AS event_title, e.organization_id')
@@ -79,7 +79,7 @@ class EventExcuseModel extends Model
             ->getRowArray();
     }
     
-    public function insertAttendance($excuse, $recordedBy)
+    public function insertAttendanceFromExcuse($excuse, $recordedBy)
     {
         $db = \Config\Database::connect();
 
@@ -107,7 +107,7 @@ class EventExcuseModel extends Model
     }
 
     // Delete an excuse by ID
-    public function deleteExcuse($excuseId)
+    public function deleteExcuseById($excuseId)
     {
         return $this->delete($excuseId);
     }

@@ -20,7 +20,7 @@ class EventExcuses extends BaseController
 
     public function index()
     {
-        $data['excuses'] = $this->excusesModel->getAllExcuses();
+        $data['excuses'] = $this->excusesModel->findAllExcuses();
         //return $this->response->setJSON($data['excuses']);
         return $this ->respond([
             'status' => 'success',
@@ -64,7 +64,7 @@ class EventExcuses extends BaseController
         ];
 
         // Save to DB via model
-        $insertId = $this->excusesModel->saveExcuse($data);
+        $insertId = $this->excusesModel->insertExcuse($data);
 
         if ($insertId) {
             return $this->response->setJSON([
@@ -83,7 +83,7 @@ class EventExcuses extends BaseController
 
     public function indexByOrganization($organizationId)
     {
-        $excuses = $this->excusesModel->getExcusesByOrganizationId($organizationId);
+        $excuses = $this->excusesModel->findExcusesByOrganizationId($organizationId);
 
         if (empty($excuses)) {
             return $this->response
@@ -103,7 +103,7 @@ class EventExcuses extends BaseController
 
     public function show($studentId)
     {
-        $excuse = $this->excusesModel->getExcuseByStudentId($studentId);    
+        $excuse = $this->excusesModel->findExcusesByStudentId($studentId);    
         if (empty($excuse)) {
             // return $this->response
             //     ->setStatusCode(200)
@@ -155,7 +155,7 @@ class EventExcuses extends BaseController
 
         }
 
-        $excuse = $this->excusesModel->getExcuse($excuseId);
+        $excuse = $this->excusesModel->findExcuseById($excuseId);
         if (!$excuse) {
             // return $this->response->setStatusCode(404)
             //     ->setJSON(['status' => 'error', 'message' => 'Excuse not found.']);
@@ -167,12 +167,12 @@ class EventExcuses extends BaseController
         }
 
         // Update status
-        $this->excusesModel->updateStatus($excuseId, $data['status']);
+        $this->excusesModel->updateExcuseStatus($excuseId, $data['status']);
 
         // If approved, insert into attendances
         if ($data['status'] === 'approved') {
             try {
-                $this->excusesModel->insertAttendance($excuse, $data['recorded_by']);
+                $this->excusesModel->insertAttendanceFromExcuse($excuse, $data['recorded_by']);
             } catch (\Exception $e) {
                 // return $this->response->setStatusCode(500)
                 //     ->setJSON(['status' => 'error', 'message' => $e->getMessage()]);
@@ -269,7 +269,7 @@ class EventExcuses extends BaseController
     // Delete an excuse
     public function destroy($excuseId)
     {
-        $excuse = $this->excusesModel->getExcuse($excuseId);
+        $excuse = $this->excusesModel->findExcuseById($excuseId);
 
         if (!$excuse) {
             // return $this->response
@@ -296,7 +296,7 @@ class EventExcuses extends BaseController
         }
 
         // Delete from database
-        $deleted = $this->excusesModel->deleteExcuse($excuseId);
+        $deleted = $this->excusesModel->deleteExcuseById($excuseId);
 
         if ($deleted) {
             //return $this->response->setJSON(['status' => 'success', 'message' => 'Excuse deleted successfully']);
@@ -319,7 +319,7 @@ class EventExcuses extends BaseController
     // Download excuse file
     public function download($excuseId)
     {
-        $excuse = $this->excusesModel->getExcuse($excuseId);
+        $excuse = $this->excusesModel->findExcuseById($excuseId);
 
         if (!$excuse || empty($excuse['file_path'])) {
             // return $this->response
@@ -370,7 +370,7 @@ class EventExcuses extends BaseController
     
     public function view($excuseId)
     {
-        $excuse = $this->excusesModel->getExcuse($excuseId);
+        $excuse = $this->excusesModel->findExcuseById($excuseId);
 
         if (!$excuse || empty($excuse['file_path'])) {
             //return $this->response->setStatusCode(404)->setJSON(['status'=>'error','message'=>'File not found']);
