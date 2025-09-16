@@ -44,7 +44,7 @@ class Notifications extends BaseController
 
         $userId = $data->userId;
 
-        $notifications = $this->notificationsModel->getNotifications($userId);
+        $notifications = $this->notificationsModel->findNotifications($userId);
 
         //return $this->respond($notifications);
         return $this ->respond([
@@ -59,7 +59,7 @@ class Notifications extends BaseController
 
     public function show($id)
     {
-        $notification = $this->notificationsModel->getNotificationById($id);
+        $notification = $this->notificationsModel->findNotificationById($id);
 
         if (!$notification) {
             //return $this->failNotFound("Notification with ID $id not found");

@@ -6,12 +6,12 @@ class NotificationsModel extends Model
 {
     protected $table = 'notifications';
 
-    public function getNotifications($userId)
+    public function findNotifications($userId)
     {
         return $this->where('user_id', $userId)->findAll();
     }
 
-    public function getNotificationById($id)
+    public function findNotificationById($id)
     {
         return $this->where('id', $id)->first();
     }
