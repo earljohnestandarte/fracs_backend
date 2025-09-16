@@ -24,7 +24,7 @@ class Users extends BaseController
         $roleId = $this->request->getGet('roleId');
 
         if ($organizationId && ($roleId == 2 || $roleId == 3 || $roleId == 4)) {
-            $users = $this->userModel->getUsersByOrganization($organizationId);
+            $users = $this->userModel->findUsersByOrganization($organizationId);
         } else if ($roleId == 5) {
             $users = $this->userModel->findAll();
         } else {
@@ -46,7 +46,7 @@ class Users extends BaseController
     {
         $organizationId = $this->request->getGet('organizationId');
         $user = $organizationId
-            ? $this->userModel->getUserInAnOrganization($id, $organizationId)
+            ? $this->userModel->findUserInAnOrganization($id, $organizationId)
             : $this->userModel->find($id);
 
         if (!$user) {
@@ -91,7 +91,7 @@ class Users extends BaseController
             return $this->failValidationErrors('User ID and roleId are required');
         }
 
-        if ($this->userModel->updateRole($id, $input['roleId'])) {
+        if ($this->userModel->updateUserRole($id, $input['roleId'])) {
             return $this->respond([
                 'status' => 'success',
                 'message' => 'Role updated successfully'

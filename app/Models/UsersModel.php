@@ -38,7 +38,7 @@ class UsersModel extends Model
         }
     }
 
-    public function getUsersByOrganization($organizationId)
+    public function findUsersByOrganization($organizationId)
     {
         return $this->select('
             users.id,
@@ -55,7 +55,7 @@ class UsersModel extends Model
         ->findAll();
     }
 
-    public function getUserInAnOrganization($userId, $organizationId) 
+    public function findUserInAnOrganization($userId, $organizationId) 
     {
         return $this->select('
                 users.id,
@@ -102,7 +102,7 @@ class UsersModel extends Model
                     ->first() !== null;
     }
 
-    public function updateRole($userId, $roleId) 
+    public function updateUserRole($userId, $roleId) 
     {
         return $this->update($userId, ['role_id' => $roleId]);
     }
