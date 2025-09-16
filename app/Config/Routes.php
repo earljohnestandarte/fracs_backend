@@ -66,12 +66,12 @@ $routes->get('organization/(:num)/legends', [\App\Controllers\Legends::class, 'i
 // $routes->get('notification-recipients/(:num)', [\App\Controllers\NotificationRecipients::class, 'show']);
 
 // $routes->get('excuses', [\App\Controllers\EventExcuses::class, 'index']);
-$routes->get('organizations/(:num)/excuses', [\App\Controllers\EventExcuses::class, 'getExcusesByOrganization']); 
-$routes->get('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'getExcuseByStudentId']);
-$routes->post('excuses', [\App\Controllers\EventExcuses::class, 'submit']); 
+$routes->get('organizations/(:num)/excuses', [\App\Controllers\EventExcuses::class, 'indexByOrganization']); 
+$routes->get('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'show']);
+$routes->post('excuses', [\App\Controllers\EventExcuses::class, 'store']); 
 $routes->put('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'update']); 
 $routes->patch('excuses/(:num)/status', [\App\Controllers\EventExcuses::class, 'updateStatus']); 
-$routes->delete('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'delete']); 
+$routes->delete('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'destroy']); 
 
 //file handling routes
 $routes->get('excuses/(:any)/file/download', [\App\Controllers\EventExcuses::class, 'downloadFile']);

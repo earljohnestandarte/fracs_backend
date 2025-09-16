@@ -28,7 +28,7 @@ class EventExcuses extends BaseController
             'data' => $data['excuses']
         ], 200);
     }
-    public function submit()
+    public function store()
     {
         // Get POST data
         $event_id = $this->request->getPost('event_id');
@@ -81,7 +81,7 @@ class EventExcuses extends BaseController
     }
 
 
-    public function getExcusesByOrganization($organizationId)
+    public function indexByOrganization($organizationId)
     {
         $excuses = $this->excusesModel->getExcusesByOrganizationId($organizationId);
 
@@ -101,7 +101,7 @@ class EventExcuses extends BaseController
     }
 
 
-    public function getExcuseByStudentId($studentId)
+    public function show($studentId)
     {
         $excuse = $this->excusesModel->getExcuseByStudentId($studentId);    
         if (empty($excuse)) {
@@ -267,7 +267,7 @@ class EventExcuses extends BaseController
     }
     
     // Delete an excuse
-    public function delete($excuseId)
+    public function destroy($excuseId)
     {
         $excuse = $this->excusesModel->getExcuse($excuseId);
 
