@@ -54,7 +54,7 @@ $routes->delete('events/(:num)', [\App\Controllers\Events::class, 'delete']);
 
 // $routes->get('legends', [\App\Controllers\Legends::class, 'index']);
 // $routes->get('legends/(:num)', [\App\Controllers\Legends::class, 'show']);
-$routes->get('organization/(:num)/legends', [\App\Controllers\Legends::class, 'getOrganizationLegends']); 
+$routes->get('organization/(:num)/legends', [\App\Controllers\Legends::class, 'indexByOrganization']); 
 
 
 // $routes->get('logs', [\App\Controllers\Logs::class, 'index']);

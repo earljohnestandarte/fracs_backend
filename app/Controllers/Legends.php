@@ -42,7 +42,7 @@ class Legends extends BaseController
         
     }
 
-    public function getOrganizationLegends($organizationId)
+    public function indexByOrganization($organizationId)
     {
         $legends = $this->legendsModel->getOrganizationLegends($organizationId);
 
