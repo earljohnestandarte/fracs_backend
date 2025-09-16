@@ -6,11 +6,11 @@ class LogsModel extends Model
 {
     protected $table = 'logs';
     
-    public function getLogs()
+    public function findLogs()
     {
         return $this->findAll();
     }
-    public function getLogById($id)
+    public function findLogById($id)
     {
         return $this->where('id', $id)->first();
     }

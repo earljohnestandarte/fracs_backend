@@ -16,7 +16,7 @@ class Logs extends BaseController
 
     public function index()
     {
-        $data['logs'] = $this->logsModel->getLogs();
+        $data['logs'] = $this->logsModel->findLogs();
         //return view('logs/index', $data);
         return $this ->respond([
             'status' => 'success',
@@ -28,7 +28,7 @@ class Logs extends BaseController
 
     public function show($id)
     {
-        $data['log'] = $this->logsModel->getLogById($id);
+        $data['log'] = $this->logsModel->findLogById($id);
         if (!$data['log']) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Log with ID $id not found");
         }
