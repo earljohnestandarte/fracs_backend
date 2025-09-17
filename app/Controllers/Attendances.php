@@ -252,5 +252,63 @@ class Attendances extends BaseController
 
     }
     
+    public function summaryByStudent($studentId)
+    {
+        $organizationId = $this->request->getGet('organizationId');
 
+        if (!$studentId || !$organizationId) {
+            return $this->respond([
+                'status' => 400,
+                'error' => true,
+                'messages' => ['studentId and organizationId are required']
+            ], 400);
+        }
+
+        $studentExists = $this->userModel->existsInOrganization($studentId, $organizationId);
+
+        if (!$studentExists) {
+            return $this->respond([
+                'status' => 'error',
+                'messages' => ['error' => "Student with ID $studentId does not exist in Organization ID $organizationId"]
+            ], 404);
+        }
+
+        $summary = $this->attendanceModel->findAttendanceSummaryByStudent($studentId, $organizationId);
+
+        return $this->respond([
+            'status'  => 'success',
+            'message' => 'Summary retrieved successfully',
+            'data'    => $summary
+        ], 200);
+    }
+
+    public function recentByStudent($studentId)
+    {
+        $organizationId = $this->request->getGet('organizationId');
+
+        if (!$studentId || !$organizationId) {
+            return $this->respond([
+                'status' => 400,
+                'error' => true,
+                'messages' => ['studentId and organizationId are required']
+            ], 400);
+        }
+
+        $studentExists = $this->userModel->existsInOrganization($studentId, $organizationId);
+
+        if (!$studentExists) {
+            return $this->respond([
+                'status' => 'error',
+                'messages' => ['error' => "Student with ID $studentId does not exist in Organization ID $organizationId"]
+            ], 404);
+        }
+
+        $recentAttendances = $this->attendanceModel->findRecentAttendancesByStudent($studentId, $organizationId);
+
+        return $this->respond([
+            'status'  => 'success',
+            'message' => 'Recent attendances retrieved successfully',
+            'data'    => $recentAttendances
+        ], 200);
+    }
 }

@@ -36,6 +36,9 @@ $routes->post('attendances', [\App\Controllers\Attendances::class, 'store']);
 $routes->get('attendances/organization', [\App\Controllers\Attendances::class, 'indexByOrganization']); 
 $routes->get('attendances/event', [\App\Controllers\Attendances::class, 'indexByEvent']); 
 $routes->get('attendances/student', [\App\Controllers\Attendances::class, 'indexByStudent']);
+$routes->get('attendances/student/(:num)/summary', [\App\Controllers\Attendances::class, 'summaryByStudent']);
+$routes->get('attendances/student/(:num)/recent', [\App\Controllers\Attendances::class, 'recentByStudent']);
+
 
 // $routes->get('categories', [\App\Controllers\Categories::class, 'index']);
 // $routes->get('categories/(:num)', [\App\Controllers\Categories::class, 'show']);
