@@ -56,6 +56,7 @@ class Attendances extends BaseController
         $remarks    = $input['remarks'] ?? null;
         $recordedBy = $input['recordedBy'] ?? null;
 
+
         if (!$userId || !$eventId) {
             return $this->respond([
                 'status'  => 400,
@@ -90,7 +91,7 @@ class Attendances extends BaseController
 
         // Get event details
 
-        $eventData = $this->eventsModel->findById($eventId);
+        $eventData = $this->eventsModel->findEventById($eventId);
         if (empty($eventData)) {
             //return $this->failNotFound("Event not found with ID: $eventId");
             return $this->respond([
@@ -104,7 +105,7 @@ class Attendances extends BaseController
         // Get organization legends
         $organizationId = $event['organization_id'] ?? 1;
         $legendsModel = new LegendsModel();
-        $legends = $legendsModel->getOrganizationLegends($organizationId);
+        $legends = $legendsModel->findOrganizationLegends($organizationId);
 
         $legendMap = [];
         foreach ($legends as $legend) {

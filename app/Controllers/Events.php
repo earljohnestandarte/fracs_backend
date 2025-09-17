@@ -43,8 +43,17 @@ class Events extends BaseController
 
     }
 
-    public function indexByOrganization($organizationId)
+    public function indexByOrganization()
     {
+        $organizationId = $this->request->getGet('organizationId'); 
+        if (!$organizationId) {
+            //return $this->response->setStatusCode(400)->setJSON(['error' => 'Organization ID is required']);
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Organization ID is required']
+            ], 400);
+
+        }
         $data['events'] = $this->eventsModel->findEventsByOrganizationId($organizationId);
         if (empty($data['events'])) {
             //return $this->response->setStatusCode(404)->setJSON(['error' => "No events found for organization ID $organizationId"]);

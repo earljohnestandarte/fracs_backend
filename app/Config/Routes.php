@@ -22,8 +22,8 @@ $routes->get('users/(:num)', [Users::class, 'show']);
 $routes->get('users/search', [Users::class, 'search']); 
 $routes->put('users/(:num)/role', [Users::class, 'updateRole']); 
 
-// $routes->get('roles', [Roles::class, 'index']);
-// $routes->get('roles/(:num)', [Roles::class, 'show']);
+$routes->get('roles', [Roles::class, 'index']);
+$routes->get('roles/(:num)', [Roles::class, 'show']);
 
 
 // $routes->get('organization', [Organization::class, 'index']);
@@ -39,15 +39,15 @@ $routes->get('attendances/student', [\App\Controllers\Attendances::class, 'index
 
 // $routes->get('categories', [\App\Controllers\Categories::class, 'index']);
 // $routes->get('categories/(:num)', [\App\Controllers\Categories::class, 'show']);
-$routes->get('categories/(:num)/organization', [\App\Controllers\Categories::class, 'indexByOrganization']); 
+$routes->get('categories/organization', [\App\Controllers\Categories::class, 'indexByOrganization']); 
 
 // $routes->get('event-importances', [\App\Controllers\EventImportances::class, 'index']);
 // $routes->get('event-importances/(:num)', [\App\Controllers\EventImportances::class, 'show']);
-$routes->get('event-importances/organization/(:num)', [App\Controllers\EventImportances::class, 'indexByOrganization']);
+$routes->get('event-importances/organization', [App\Controllers\EventImportances::class, 'indexByOrganization']);
 
 // $routes->get('events', [\App\Controllers\Events::class, 'index']);
 // $routes->get('events/(:num)', [\App\Controllers\Events::class, 'show']);
-$routes->get('events/organization/(:num)', [\App\Controllers\Events::class, 'indexByOrganization']); 
+$routes->get('events/organization', [\App\Controllers\Events::class, 'indexByOrganization']); 
 $routes->post('events/create', [\App\Controllers\Events::class, 'store']);
 $routes->put('events/(:num)', [\App\Controllers\Events::class, 'update']); 
 $routes->delete('events/(:num)', [\App\Controllers\Events::class, 'delete']); 
@@ -66,7 +66,7 @@ $routes->get('organization/(:num)/legends', [\App\Controllers\Legends::class, 'i
 // $routes->get('notification-recipients/(:num)', [\App\Controllers\NotificationRecipients::class, 'show']);
 
 // $routes->get('excuses', [\App\Controllers\EventExcuses::class, 'index']);
-$routes->get('organization/(:num)/excuses', [\App\Controllers\EventExcuses::class, 'indexByOrganization']); 
+$routes->get('organization/excuses', [\App\Controllers\EventExcuses::class, 'indexByOrganization']); 
 $routes->get('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'show']);
 $routes->post('excuses', [\App\Controllers\EventExcuses::class, 'store']); 
 $routes->put('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'update']); 
@@ -76,10 +76,10 @@ $routes->delete('excuses/(:num)', [\App\Controllers\EventExcuses::class, 'destro
 //file handling routes
 // $routes->get('excuses/(:num)/files', [\App\Controllers\EventExcuses::class, 'show']);
 $routes->get('excuses/(:any)/file/download', [\App\Controllers\EventExcuses::class, 'download']);
-$routes->get('excuses/(:any)/file/view/', [\App\Controllers\EventExcuses::class, 'view']);
+$routes->get('excuses/(:any)/file/view', [\App\Controllers\EventExcuses::class, 'view']);
 
 
-$routes->get('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'index']);
+$routes->get('organization/audiences', [\App\Controllers\Audiences::class, 'index']);
 // $routes->get('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'show']);
 $routes->post('organization/(:num)/audiences', [\App\Controllers\Audiences::class, 'store']); 
 $routes->put('organization/(:num)/audiences/(:num)', [\App\Controllers\Audiences::class, 'update']);

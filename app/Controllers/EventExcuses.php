@@ -81,8 +81,15 @@ class EventExcuses extends BaseController
     }
 
 
-    public function indexByOrganization($organizationId)
+    public function indexByOrganization()
     {
+        $organizationId = $this->request->getGet('organizationId');
+        if (!$organizationId) {
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Organization ID is required']
+            ], 400);
+        }
         $excuses = $this->excusesModel->findExcusesByOrganizationId($organizationId);
 
         if (empty($excuses)) {

@@ -41,8 +41,17 @@ class Categories extends BaseController
         ], 200);
     }
 
-    public function indexByOrganization($organizationId)
+    public function indexByOrganization()
     {
+        $organizationId = $this->request->getGet('organizationId');
+        if (!$organizationId) {
+            //return $this->failValidationError('Organization ID is required');
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Organization ID is required']
+            ], 400);
+        }
+        
         $categories = $this->categoriesModel->findCategoriesByOrganizationId($organizationId);
 
         if (empty($categories)) {

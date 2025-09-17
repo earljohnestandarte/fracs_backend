@@ -98,7 +98,7 @@ class UsersModel extends Model
     {
         return $this->where('id', $studentId)
                     ->where('organization_id', $organizationId)
-                    ->where('role_id', 1 OR 2) 
+                    ->whereIn('role_id', [1, 2]) //only students
                     ->first() !== null;
     }
 

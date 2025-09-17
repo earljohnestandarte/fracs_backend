@@ -16,15 +16,30 @@ class Audiences extends BaseController
     }
     public function index()
     {
-        $data['audiences'] = $this->audienceModel->findAllAudiences() ;
-        //return $this->response->setJSON($data['audiences']);
-        return $this ->respond([
-            'status' => 'success',
-            'messages' => 'Audiences retrieved successfully',
-            'data' => $data['audiences']
-        ], 200);
+        // Later: replace with JWT decoded data
+        $organizationId = $this->request->getGet('organizationId');
+        $roleId         = $this->request->getGet('roleId');
 
+        if ($organizationId && in_array($roleId, [2, 3, 4])) { 
+            // Student Officer, Faculty, Adviser can see audiences of their organization
+            $audiences = $this->audienceModel->findAudiencesByOrganizationId($organizationId);
+        } else if ($roleId == 5) { 
+            // Admin can see all audiences
+            $audiences = $this->audienceModel->findAllAudiences();
+        } else {
+            return $this->respond([
+                'status'  => 'error',
+                'message' => 'You do not have permission to view audiences.',
+            ], 403);
+        }
+
+        return $this->respond([
+            'status'  => 'success',
+            'message' => 'Audiences retrieved successfully',
+            'data'    => $audiences
+        ]);
     }
+
 
     public function show($organizationId)
     {

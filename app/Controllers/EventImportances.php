@@ -44,8 +44,16 @@ class EventImportances extends BaseController
 
     }
 
-    public function indexByOrganization($organizationId)
+    public function indexByOrganization()
     {
+        $organizationId = $this->request->getGet('organizationId');
+        if (!$organizationId) {
+            //return $this->failValidationError('Organization ID is required');
+            return $this ->respond([
+                'status' => 'error',
+                'messages' => ['error' => 'Organization ID is required']
+            ], 400);
+        }
         $event_importances = $this->eventImportancesModel->findEventImportancesByOrganization($organizationId);
 
         if(empty($event_importances)){
