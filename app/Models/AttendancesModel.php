@@ -213,4 +213,87 @@ class AttendancesModel extends Model
             ->getResultArray();
     }
 
+    public function findAttendanceSummaryByOrganization($organizationId)
+    {
+        return $this->db->query("
+            SELECT 
+                COALESCE(SUM(CASE WHEN l.value = 'P' THEN 1 ELSE 0 END), 0) AS Present,
+                COALESCE(SUM(CASE WHEN l.value = 'L' THEN 1 ELSE 0 END), 0) AS Late,
+                COALESCE(SUM(CASE WHEN l.value = 'E' THEN 1 ELSE 0 END), 0) AS Excused,
+                COALESCE(SUM(CASE WHEN a.id IS NULL THEN 1 ELSE 0 END), 0) AS Absent,
+                COUNT(DISTINCT e.id) AS TotalEvents,
+                ROUND(
+                    (
+                        COALESCE(SUM(CASE WHEN l.value IN ('P','L','E') THEN 1 ELSE 0 END), 0) * 100.0
+                    ) / NULLIF((
+                        (SELECT COUNT(*) FROM users u WHERE u.organization_id = e.organization_id)
+                        *
+                        COUNT(DISTINCT e.id)
+                    ), 0),
+                    2
+                ) AS AttendanceRate
+            FROM events e
+            LEFT JOIN attendances a ON a.event_id = e.id
+            LEFT JOIN legends l ON a.status_id = l.id
+            WHERE e.organization_id = ?
+        ", [$organizationId])->getRowArray();
+    }
+
+    public function findAttendanceSummaryPerProgram($organizationId)
+    {
+        return $this->db->query("
+            SELECT 
+                u.program,
+                COALESCE(SUM(CASE WHEN l.value = 'P' THEN 1 ELSE 0 END), 0) AS Present,
+                COALESCE(SUM(CASE WHEN l.value = 'L' THEN 1 ELSE 0 END), 0) AS Late,
+                COALESCE(SUM(CASE WHEN l.value = 'E' THEN 1 ELSE 0 END), 0) AS Excused,
+                COALESCE(SUM(CASE WHEN a.id IS NULL THEN 1 ELSE 0 END), 0) AS Absent,
+                COUNT(DISTINCT e.id) AS TotalEvents,
+                ROUND(
+                    (
+                        COALESCE(SUM(CASE WHEN l.value IN ('P','L','E') THEN 1 ELSE 0 END), 0) * 100.0
+                    ) / NULLIF((
+                        (SELECT COUNT(*) FROM users u2 WHERE u2.organization_id = e.organization_id AND u2.program = u.program)
+                        *
+                        COUNT(DISTINCT e.id)
+                    ), 0),
+                    2
+                ) AS AttendanceRate
+            FROM events e
+            CROSS JOIN users u ON u.organization_id = e.organization_id AND u.role_id IN (1,2)
+            LEFT JOIN attendances a ON a.event_id = e.id AND a.user_id = u.id
+            LEFT JOIN legends l ON a.status_id = l.id
+            WHERE e.organization_id = ?
+            GROUP BY u.program
+        ", [$organizationId])->getResultArray();
+    }
+
+    public function findAttendanceSummaryPerYearLevel($organizationId)
+    {
+        return $this->db->query("
+            SELECT 
+                u.year_level,
+                COALESCE(SUM(CASE WHEN l.value = 'P' THEN 1 ELSE 0 END), 0) AS Present,
+                COALESCE(SUM(CASE WHEN l.value = 'L' THEN 1 ELSE 0 END), 0) AS Late,
+                COALESCE(SUM(CASE WHEN l.value = 'E' THEN 1 ELSE 0 END), 0) AS Excused,
+                COALESCE(SUM(CASE WHEN a.id IS NULL THEN 1 ELSE 0 END), 0) AS Absent,
+                COUNT(DISTINCT e.id) AS TotalEvents,
+                ROUND(
+                    (
+                        COALESCE(SUM(CASE WHEN l.value IN ('P','L','E') THEN 1 ELSE 0 END), 0) * 100.0
+                    ) / NULLIF((
+                        (SELECT COUNT(*) FROM users u2 WHERE u2.organization_id = e.organization_id AND u2.year_level = u.year_level)
+                        *
+                        COUNT(DISTINCT e.id)
+                    ), 0),
+                    2
+                ) AS AttendanceRate
+            FROM events e
+            CROSS JOIN users u ON u.organization_id = e.organization_id AND u.role_id IN (1,2)
+            LEFT JOIN attendances a ON a.event_id = e.id AND a.user_id = u.id
+            LEFT JOIN legends l ON a.status_id = l.id
+            WHERE e.organization_id = ?
+            GROUP BY u.year_level
+        ", [$organizationId])->getResultArray();
+    }
 }

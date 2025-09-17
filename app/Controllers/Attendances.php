@@ -311,4 +311,69 @@ class Attendances extends BaseController
             'data'    => $recentAttendances
         ], 200);
     }
+
+    public function summaryByOrganization()
+    {
+        $organizationId = $this->request->getGet('organizationId');
+
+        if (!$organizationId) {
+            return $this->respond([
+                'status' => 400,
+                'error' => true,
+                'messages' => ['organizationId is required']
+            ], 400);
+        }
+
+        error_log("THIS IS THE ORGANIZATION ID RECEIVED IN SUMMARY: $organizationId");
+
+        $summary = $this->attendanceModel->findAttendanceSummaryByOrganization($organizationId);
+
+        return $this->respond([
+            'status'  => 'success',
+            'message' => 'Summary retrieved successfully',
+            'data'    => $summary
+        ], 200);
+    }
+
+    public function summaryPerProgram()
+    {
+        $organizationId = $this->request->getGet('organizationId');
+
+        if (!$organizationId) {
+            return $this->respond([
+                'status' => 400,
+                'error' => true,
+                'messages' => ['organizationId is required']
+            ], 400);
+        }
+
+        $summary = $this->attendanceModel->findAttendanceSummaryPerProgram($organizationId);
+
+        return $this->respond([
+            'status'  => 'success',
+            'message' => 'Summary retrieved successfully',
+            'data'    => $summary
+        ], 200);
+    }
+
+    public function summaryPerYearLevel()
+    {
+        $organizationId = $this->request->getGet('organizationId');
+
+        if (!$organizationId) {
+            return $this->respond([
+                'status' => 400,
+                'error' => true,
+                'messages' => ['organizationId is required']
+            ], 400);
+        }
+
+        $summary = $this->attendanceModel->findAttendanceSummaryPerYearLevel($organizationId);
+
+        return $this->respond([
+            'status'  => 'success',
+            'message' => 'Summary retrieved successfully',
+            'data'    => $summary
+        ], 200);
+    }
 }

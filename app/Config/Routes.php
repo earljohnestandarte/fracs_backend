@@ -38,7 +38,9 @@ $routes->get('attendances/event', [\App\Controllers\Attendances::class, 'indexBy
 $routes->get('attendances/student', [\App\Controllers\Attendances::class, 'indexByStudent']);
 $routes->get('attendances/student/(:num)/summary', [\App\Controllers\Attendances::class, 'summaryByStudent']);
 $routes->get('attendances/student/(:num)/recent', [\App\Controllers\Attendances::class, 'recentByStudent']);
-
+$routes->get('attendances/organization/summary', [\App\Controllers\Attendances::class, 'summaryByOrganization']);
+$routes->get('attendances/organization/summary-by-program', [\App\Controllers\Attendances::class, 'summaryPerProgram']);
+$routes->get('attendances/organization/summary-by-year-level', [\App\Controllers\Attendances::class, 'summaryPerYearLevel']);
 
 // $routes->get('categories', [\App\Controllers\Categories::class, 'index']);
 // $routes->get('categories/(:num)', [\App\Controllers\Categories::class, 'show']);
