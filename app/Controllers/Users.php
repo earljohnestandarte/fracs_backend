@@ -19,48 +19,27 @@ class Users extends BaseController
     // GET /users
     public function index()
     {
+        //this should be later replaced with JWT decoded data
+        $organizationId = $this->request->getGet('organizationId');
         $roleId = $this->request->getGet('roleId');
 
-        if ($roleId == 5) { // Admin
+        if ($organizationId && ($roleId == 2 || $roleId == 3 || $roleId == 4)) {
+            $users = $this->userModel->findUsersByOrganization($organizationId);
+        } else if ($roleId == 5) {
+            $users = $this->userModel->findAll();
+        } else {
             return $this->respond([
-                'status'  => 'success',
-                'message' => 'Users retrieved successfully',
-                'data'    => $this->userModel->findAll()
-            ]);
-        }
-
-        return $this->respond([
-            'status'  => 'error',
-            'message' => 'You do not have permission to view all users.',
-        ], 403);
-    }
-
-    public function indexByOrganization()
-    {
-        $organizationId = $this->request->getGet('organizationId');
-        $roleId         = $this->request->getGet('roleId');
-
-        if (!$organizationId) {
-            return $this->respond([
-                'status'  => 'error',
-                'message' => 'Organization ID is required.',
+                'status' => 'error',
+                'message' => 'You do not have permission to view users.',
             ], 400);
         }
 
-        if (in_array($roleId, [2, 3, 4])) { // Student Officer, Faculty, Faculty Adviser
-            return $this->respond([
-                'status'  => 'success',
-                'message' => 'Users retrieved successfully',
-                'data'    => $this->userModel->findUsersByOrganizationId($organizationId)
-            ]);
-        }
-
         return $this->respond([
-            'status'  => 'error',
-            'message' => 'You do not have permission to view users in this organization.',
-        ], 403);
+            'status' => 'success',
+            'message' => 'Users retrieved successfully',
+            'data' => $users
+        ]);
     }
-
 
     // GET /users/{id}
     public function show($id)
