@@ -173,20 +173,27 @@ class AttendancesModel extends Model
 
     public function findAttendanceSummaryByStudent($studentId, $organizationId)
     {
-        return $this->db->table('events e')
-            ->select('
-                COALESCE(SUM(CASE WHEN l.value = "P" THEN 1 ELSE 0 END), 0) AS Present,
-                COALESCE(SUM(CASE WHEN l.value = "L" THEN 1 ELSE 0 END), 0) AS Late,
-                COALESCE(SUM(CASE WHEN l.value = "E" THEN 1 ELSE 0 END), 0) AS Excused,
-                -- count events without an attendance row = Absent
-                COALESCE(SUM(CASE WHEN a.id IS NULL THEN 1 ELSE 0 END), 0) AS Absent
-            ')
-            ->join('attendances a', 'a.event_id = e.id AND a.user_id = ' . $this->db->escape($studentId), 'left')
-            ->join('legends l', 'a.status_id = l.id', 'left')
-            ->where('e.organization_id', $organizationId)
-            ->get()
-            ->getRowArray();
+        return $this->db->query("
+            SELECT 
+                SUM(CASE WHEN l.value = 'P' THEN 1 ELSE 0 END) AS Present,
+                SUM(CASE WHEN l.value = 'L' THEN 1 ELSE 0 END) AS Late,
+                SUM(CASE WHEN l.value = 'E' THEN 1 ELSE 0 END) AS Excused,
+                SUM(CASE WHEN a.id IS NULL THEN 1 ELSE 0 END) AS Absent,
+                COUNT(DISTINCT e.id) AS TotalEvents,
+                ROUND(
+                    (SUM(CASE WHEN l.value IN ('P','L','E') THEN 1 ELSE 0 END) * 100.0) 
+                    / NULLIF(COUNT(DISTINCT e.id), 0),
+                    2
+                ) AS AttendanceRate
+            FROM events e
+            LEFT JOIN attendances a 
+                ON a.event_id = e.id AND a.user_id = ?
+            LEFT JOIN legends l 
+                ON a.status_id = l.id
+            WHERE e.organization_id = ?
+        ", [$studentId, $organizationId])->getRowArray();
     }
+
 
 
     public function findRecentAttendancesByStudent($studentId, $organizationId, $limit = 5)
